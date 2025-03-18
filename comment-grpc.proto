@@ -1,0 +1,22 @@
+syntax="proto3";
+
+package comment;
+
+import "google/protobuf/Empty.proto";
+import "comment.proto";
+
+option go_package = "github.com/sologenic/fs-comment-model;comment";
+
+service CommentService {
+    // get comments using the filter
+    rpc Get(CommentRequest) returns (Comments) {}
+
+    // count comments
+    rpc Count(BaseRequest) returns (Counts) {} 
+
+    // Upsert a comment
+    rpc Upsert(Comment) returns (google.protobuf.Empty) {}
+
+    // Delete a comment: Only used to clean up incorrectly formatted comments (see consumer)
+    rpc Delete(BaseRequest) returns (google.protobuf.Empty) {}
+}
