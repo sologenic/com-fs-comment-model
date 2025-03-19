@@ -33,6 +33,7 @@ import {
   statusToJSON,
 } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
+import { Network, networkFromJSON, networkToJSON } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 
 export const protobufPackage = "comment";
 
@@ -56,7 +57,7 @@ export interface CommentRequest {
 }
 
 export interface BaseRequest {
-  Network: string;
+  Network?: Network | undefined;
   SourceType?: SourceType | undefined;
   Source?: string | undefined;
   Account?: string | undefined;
@@ -178,13 +179,13 @@ export const CommentRequest = {
 };
 
 function createBaseBaseRequest(): BaseRequest {
-  return { Network: "", SourceType: undefined, Source: undefined, Account: undefined, CommentID: [] };
+  return { Network: undefined, SourceType: undefined, Source: undefined, Account: undefined, CommentID: [] };
 }
 
 export const BaseRequest = {
   encode(message: BaseRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
-    if (message.Network !== "") {
-      writer.uint32(10).string(message.Network);
+    if (message.Network !== undefined) {
+      writer.uint32(8).int32(message.Network);
     }
     if (message.SourceType !== undefined) {
       writer.uint32(16).int32(message.SourceType);
@@ -209,11 +210,11 @@ export const BaseRequest = {
       const tag = reader.uint32();
       switch (tag >>> 3) {
         case 1:
-          if (tag !== 10) {
+          if (tag !== 8) {
             break;
           }
 
-          message.Network = reader.string();
+          message.Network = reader.int32() as any;
           continue;
         case 2:
           if (tag !== 16) {
@@ -254,7 +255,7 @@ export const BaseRequest = {
 
   fromJSON(object: any): BaseRequest {
     return {
-      Network: isSet(object.Network) ? globalThis.String(object.Network) : "",
+      Network: isSet(object.Network) ? networkFromJSON(object.Network) : undefined,
       SourceType: isSet(object.SourceType) ? sourceTypeFromJSON(object.SourceType) : undefined,
       Source: isSet(object.Source) ? globalThis.String(object.Source) : undefined,
       Account: isSet(object.Account) ? globalThis.String(object.Account) : undefined,
@@ -266,8 +267,8 @@ export const BaseRequest = {
 
   toJSON(message: BaseRequest): unknown {
     const obj: any = {};
-    if (message.Network !== "") {
-      obj.Network = message.Network;
+    if (message.Network !== undefined) {
+      obj.Network = networkToJSON(message.Network);
     }
     if (message.SourceType !== undefined) {
       obj.SourceType = sourceTypeToJSON(message.SourceType);
@@ -289,7 +290,7 @@ export const BaseRequest = {
   },
   fromPartial<I extends Exact<DeepPartial<BaseRequest>, I>>(object: I): BaseRequest {
     const message = createBaseBaseRequest();
-    message.Network = object.Network ?? "";
+    message.Network = object.Network ?? undefined;
     message.SourceType = object.SourceType ?? undefined;
     message.Source = object.Source ?? undefined;
     message.Account = object.Account ?? undefined;

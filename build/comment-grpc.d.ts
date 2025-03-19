@@ -4,6 +4,7 @@ import { type CallOptions, ChannelCredentials, Client, type ClientOptions, type 
 import _m0 from "protobufjs/minimal";
 import { Comment, Comments, Counts, Order, SourceType, Status } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
+import { Network } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 export declare const protobufPackage = "comment";
 /**
  * Get the comments for:
@@ -20,7 +21,7 @@ export interface CommentRequest {
     Order?: Order | undefined;
 }
 export interface BaseRequest {
-    Network: string;
+    Network?: Network | undefined;
     SourceType?: SourceType | undefined;
     Source?: string | undefined;
     Account?: string | undefined;
@@ -38,7 +39,7 @@ export declare const CommentRequest: {
     toJSON(message: CommentRequest): unknown;
     create<I extends {
         BaseRequest?: {
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
@@ -52,13 +53,13 @@ export declare const CommentRequest: {
         Order?: Order | undefined;
     } & {
         BaseRequest?: ({
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
             CommentID?: string[] | undefined;
         } & {
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
@@ -76,7 +77,7 @@ export declare const CommentRequest: {
     } & { [K_3 in Exclude<keyof I, keyof CommentRequest>]: never; }>(base?: I | undefined): CommentRequest;
     fromPartial<I_1 extends {
         BaseRequest?: {
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
@@ -90,13 +91,13 @@ export declare const CommentRequest: {
         Order?: Order | undefined;
     } & {
         BaseRequest?: ({
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
             CommentID?: string[] | undefined;
         } & {
-            Network?: string | undefined;
+            Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             Account?: string | undefined;
@@ -119,26 +120,26 @@ export declare const BaseRequest: {
     fromJSON(object: any): BaseRequest;
     toJSON(message: BaseRequest): unknown;
     create<I extends {
-        Network?: string | undefined;
+        Network?: Network | undefined;
         SourceType?: SourceType | undefined;
         Source?: string | undefined;
         Account?: string | undefined;
         CommentID?: string[] | undefined;
     } & {
-        Network?: string | undefined;
+        Network?: Network | undefined;
         SourceType?: SourceType | undefined;
         Source?: string | undefined;
         Account?: string | undefined;
         CommentID?: (string[] & string[] & { [K in Exclude<keyof I["CommentID"], keyof string[]>]: never; }) | undefined;
     } & { [K_1 in Exclude<keyof I, keyof BaseRequest>]: never; }>(base?: I | undefined): BaseRequest;
     fromPartial<I_1 extends {
-        Network?: string | undefined;
+        Network?: Network | undefined;
         SourceType?: SourceType | undefined;
         Source?: string | undefined;
         Account?: string | undefined;
         CommentID?: string[] | undefined;
     } & {
-        Network?: string | undefined;
+        Network?: Network | undefined;
         SourceType?: SourceType | undefined;
         Source?: string | undefined;
         Account?: string | undefined;

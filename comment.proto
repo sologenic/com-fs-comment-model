@@ -36,7 +36,7 @@ message CommentResult {
 
 message CommentID {
     string CommentID = 1;
-    string Network = 2;
+    optional metadata.Network Network = 2;
     optional int64 Offset = 3;
 }
 

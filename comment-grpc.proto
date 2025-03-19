@@ -4,6 +4,7 @@ package comment;
 
 import "google/protobuf/Empty.proto";
 import "comment.proto";
+import "sologenic/com-fs-utils-lib/models/metadata/metadata.proto";
 
 option go_package = "github.com/sologenic/com-fs-comment-model;comment";
 
@@ -28,7 +29,7 @@ message CommentRequest {
 }
 
 message BaseRequest {
-    string Network = 1;
+    optional metadata.Network Network = 1;
     optional SourceType SourceType = 2;
     optional string Source = 3;
     optional string Account = 4;

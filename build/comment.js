@@ -6,7 +6,7 @@
 /* eslint-disable */
 import Long from "long";
 import _m0 from "protobufjs/minimal";
-import { MetaData } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
+import { MetaData, networkFromJSON, networkToJSON, } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 export const protobufPackage = "comment";
 export var Order;
 (function (Order) {
@@ -570,15 +570,15 @@ export const CommentResult = {
     },
 };
 function createBaseCommentID() {
-    return { CommentID: "", Network: "", Offset: undefined };
+    return { CommentID: "", Network: undefined, Offset: undefined };
 }
 export const CommentID = {
     encode(message, writer = _m0.Writer.create()) {
         if (message.CommentID !== "") {
             writer.uint32(10).string(message.CommentID);
         }
-        if (message.Network !== "") {
-            writer.uint32(18).string(message.Network);
+        if (message.Network !== undefined) {
+            writer.uint32(16).int32(message.Network);
         }
         if (message.Offset !== undefined) {
             writer.uint32(24).int64(message.Offset);
@@ -599,10 +599,10 @@ export const CommentID = {
                     message.CommentID = reader.string();
                     continue;
                 case 2:
-                    if (tag !== 18) {
+                    if (tag !== 16) {
                         break;
                     }
-                    message.Network = reader.string();
+                    message.Network = reader.int32();
                     continue;
                 case 3:
                     if (tag !== 24) {
@@ -621,7 +621,7 @@ export const CommentID = {
     fromJSON(object) {
         return {
             CommentID: isSet(object.CommentID) ? globalThis.String(object.CommentID) : "",
-            Network: isSet(object.Network) ? globalThis.String(object.Network) : "",
+            Network: isSet(object.Network) ? networkFromJSON(object.Network) : undefined,
             Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
         };
     },
@@ -630,8 +630,8 @@ export const CommentID = {
         if (message.CommentID !== "") {
             obj.CommentID = message.CommentID;
         }
-        if (message.Network !== "") {
-            obj.Network = message.Network;
+        if (message.Network !== undefined) {
+            obj.Network = networkToJSON(message.Network);
         }
         if (message.Offset !== undefined) {
             obj.Offset = Math.round(message.Offset);
@@ -645,7 +645,7 @@ export const CommentID = {
         var _a, _b, _c;
         const message = createBaseCommentID();
         message.CommentID = (_a = object.CommentID) !== null && _a !== void 0 ? _a : "";
-        message.Network = (_b = object.Network) !== null && _b !== void 0 ? _b : "";
+        message.Network = (_b = object.Network) !== null && _b !== void 0 ? _b : undefined;
         message.Offset = (_c = object.Offset) !== null && _c !== void 0 ? _c : undefined;
         return message;
     },

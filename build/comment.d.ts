@@ -1,5 +1,5 @@
 import _m0 from "protobufjs/minimal";
-import { MetaData } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
+import { MetaData, Network } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 export declare const protobufPackage = "comment";
 export declare enum Order {
     NOT_USED = 0,
@@ -82,7 +82,7 @@ export interface CommentResult {
 }
 export interface CommentID {
     CommentID: string;
-    Network: string;
+    Network?: Network | undefined;
     Offset?: number | undefined;
 }
 export interface Count {
@@ -101,7 +101,7 @@ export declare const Comment: {
         CommentID?: string | undefined;
         AccountID?: string | undefined;
         MetaData?: {
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
@@ -120,12 +120,12 @@ export declare const Comment: {
         CommentID?: string | undefined;
         AccountID?: string | undefined;
         MetaData?: ({
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
         } & {
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
@@ -145,7 +145,7 @@ export declare const Comment: {
         CommentID?: string | undefined;
         AccountID?: string | undefined;
         MetaData?: {
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
@@ -164,12 +164,12 @@ export declare const Comment: {
         CommentID?: string | undefined;
         AccountID?: string | undefined;
         MetaData?: ({
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
         } & {
-            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            Network?: Network | undefined;
             UpdatedAt?: Date | undefined;
             CreatedAt?: Date | undefined;
             UpdatedByAccount?: string | undefined;
@@ -197,7 +197,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -221,7 +221,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -243,7 +243,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -265,7 +265,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -284,7 +284,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -303,12 +303,12 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: ({
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
                 } & {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -327,7 +327,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -349,7 +349,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -374,7 +374,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -398,7 +398,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -420,7 +420,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -442,7 +442,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -461,7 +461,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -480,12 +480,12 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: ({
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
                 } & {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -504,7 +504,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -526,7 +526,7 @@ export declare const Comments: {
                 CommentID?: string | undefined;
                 AccountID?: string | undefined;
                 MetaData?: {
-                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    Network?: Network | undefined;
                     UpdatedAt?: Date | undefined;
                     CreatedAt?: Date | undefined;
                     UpdatedByAccount?: string | undefined;
@@ -556,7 +556,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -578,7 +578,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -597,7 +597,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -616,12 +616,12 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: ({
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
             } & {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -640,7 +640,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -663,7 +663,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -685,7 +685,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -704,7 +704,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -723,12 +723,12 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: ({
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
             } & {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -747,7 +747,7 @@ export declare const CommentResult: {
             CommentID?: string | undefined;
             AccountID?: string | undefined;
             MetaData?: {
-                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                Network?: Network | undefined;
                 UpdatedAt?: Date | undefined;
                 CreatedAt?: Date | undefined;
                 UpdatedByAccount?: string | undefined;
@@ -773,20 +773,20 @@ export declare const CommentID: {
     toJSON(message: CommentID): unknown;
     create<I extends {
         CommentID?: string | undefined;
-        Network?: string | undefined;
+        Network?: Network | undefined;
         Offset?: number | undefined;
     } & {
         CommentID?: string | undefined;
-        Network?: string | undefined;
+        Network?: Network | undefined;
         Offset?: number | undefined;
     } & { [K in Exclude<keyof I, keyof CommentID>]: never; }>(base?: I | undefined): CommentID;
     fromPartial<I_1 extends {
         CommentID?: string | undefined;
-        Network?: string | undefined;
+        Network?: Network | undefined;
         Offset?: number | undefined;
     } & {
         CommentID?: string | undefined;
-        Network?: string | undefined;
+        Network?: Network | undefined;
         Offset?: number | undefined;
     } & { [K_1 in Exclude<keyof I_1, keyof CommentID>]: never; }>(object: I_1): CommentID;
 };
