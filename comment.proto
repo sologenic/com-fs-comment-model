@@ -1,0 +1,82 @@
+syntax="proto3";
+
+package comment;
+
+import "sologenic/com-fs-utils-lib/models/metadata/metadata.proto";
+
+option go_package = "github.com/sologenic/com-fs-comment-model;comment";
+
+message Comment {
+    string CommentID = 1;
+    string AccountID = 2;
+    optional metadata.MetaData MetaData = 3;
+    string Source = 4; // The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible
+    SourceType SourceType = 5; // The item where the reply is on. Can be an NFT, etc, but can also be a comment
+    string Content = 6; // Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object
+    string Root = 8; // The root object ID (first non comment ID in the thread)
+    SourceType RootType = 9; // The root comment type (first non comment type in the thread)
+    string OrganizationID = 10; // The organization ID of the comment
+    Status Status = 11;
+    Reason Reason = 12;
+    string Reporter = 13;
+    string DeletionAccount = 14; // Requester of the deletion of this comment, required for ownership checks and process decoupling
+}
+
+// Supports the return of a tree of comments
+message Comments {
+    repeated CommentResult CommentResult = 1;
+}
+
+// Provides pagination per returned set of comments to prevent potential overload of many comments due to retrieving
+// the comments by a list of commentIDs
+message CommentResult {
+    repeated Comment Comments = 1;
+    optional int32 Offset = 2; // The ID of the next offset if there are more comments for the given select filter
+}
+
+message CommentID {
+    string CommentID = 1;
+    string Network = 2;
+    optional int64 Offset = 3;
+}
+
+message Count {
+    int64 Count = 1;
+    string CommentID = 2;
+}
+
+message Counts {
+    repeated Count Counts = 1;
+}
+
+enum Order {
+    NOT_USED = 0;
+    DATE_DESC = 1;
+    POPULARITY_DESC = 2;
+}
+
+enum Status {
+    NORMAL = 0;
+    REVIEWED = 1;
+    REVIEW_REQUESTED = 2;
+    ADMIN_DELETED = 3;
+    ADMIN_DELETED_CASCADE = 4;
+    DELETED = 5; // Deleted by user or moderator
+    DELETED_CASCADE = 6; // Deleted by moderator and all children are deleted as well
+    READ = 7; // Read by admin
+}
+
+enum Reason {
+    NONE = 0;
+    SPAM = 1;
+    ABUSIVE = 2;
+    INAPPROPRIATE = 3;
+    ILLEGAL = 4;
+}
+
+enum SourceType {
+    NOT_USED7 = 0; // Need unique enum values for proto (C requirement, we don't use C)
+    COMMENT_ID = 1;
+    PROPOSAL_ID = 2;
+    DENOM_ID = 3;
+}
