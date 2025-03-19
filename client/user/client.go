@@ -12,7 +12,7 @@ Required environment variables:
 
 Service fails (with panic) to initialize if the environment variable is not set.
 */
-package client
+package user
 
 import (
 	"context"
@@ -24,17 +24,17 @@ import (
 const endpoint = "COMMENT_STORE"
 
 var (
-	client     grpcdef.CommentServiceClient
+	client     grpcdef.UserCommentServiceClient
 	grpcClient *grpcclient.GRPCClient
 )
 
 func initClient() {
 	grpcClient = grpcclient.InitClient(endpoint)
-	cl := grpcdef.NewCommentServiceClient(grpcClient.Conn)
+	cl := grpcdef.NewUserCommentServiceClient(grpcClient.Conn)
 	client = cl
 }
 
-func Client() grpcdef.CommentServiceClient {
+func Client() grpcdef.UserCommentServiceClient {
 	if client == nil {
 		initClient()
 	}

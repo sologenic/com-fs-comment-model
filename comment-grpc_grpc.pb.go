@@ -20,198 +20,198 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	CommentService_Get_FullMethodName    = "/comment.CommentService/Get"
-	CommentService_Count_FullMethodName  = "/comment.CommentService/Count"
-	CommentService_Upsert_FullMethodName = "/comment.CommentService/Upsert"
-	CommentService_Delete_FullMethodName = "/comment.CommentService/Delete"
+	UserCommentService_Get_FullMethodName    = "/comment.UserCommentService/Get"
+	UserCommentService_Count_FullMethodName  = "/comment.UserCommentService/Count"
+	UserCommentService_Upsert_FullMethodName = "/comment.UserCommentService/Upsert"
+	UserCommentService_Delete_FullMethodName = "/comment.UserCommentService/Delete"
 )
 
-// CommentServiceClient is the client API for CommentService service.
+// UserCommentServiceClient is the client API for UserCommentService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type CommentServiceClient interface {
-	Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error)
+type UserCommentServiceClient interface {
+	Get(ctx context.Context, in *UserCommentRequest, opts ...grpc.CallOption) (*Comments, error)
 	Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error)
 	Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
-type commentServiceClient struct {
+type userCommentServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewCommentServiceClient(cc grpc.ClientConnInterface) CommentServiceClient {
-	return &commentServiceClient{cc}
+func NewUserCommentServiceClient(cc grpc.ClientConnInterface) UserCommentServiceClient {
+	return &userCommentServiceClient{cc}
 }
 
-func (c *commentServiceClient) Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error) {
+func (c *userCommentServiceClient) Get(ctx context.Context, in *UserCommentRequest, opts ...grpc.CallOption) (*Comments, error) {
 	out := new(Comments)
-	err := c.cc.Invoke(ctx, CommentService_Get_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, UserCommentService_Get_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *commentServiceClient) Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error) {
+func (c *userCommentServiceClient) Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error) {
 	out := new(Counts)
-	err := c.cc.Invoke(ctx, CommentService_Count_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, UserCommentService_Count_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *commentServiceClient) Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *userCommentServiceClient) Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, CommentService_Upsert_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, UserCommentService_Upsert_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *commentServiceClient) Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *userCommentServiceClient) Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, CommentService_Delete_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, UserCommentService_Delete_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// CommentServiceServer is the server API for CommentService service.
-// All implementations should embed UnimplementedCommentServiceServer
+// UserCommentServiceServer is the server API for UserCommentService service.
+// All implementations should embed UnimplementedUserCommentServiceServer
 // for forward compatibility
-type CommentServiceServer interface {
-	Get(context.Context, *CommentRequest) (*Comments, error)
+type UserCommentServiceServer interface {
+	Get(context.Context, *UserCommentRequest) (*Comments, error)
 	Count(context.Context, *BaseRequest) (*Counts, error)
 	Upsert(context.Context, *Comment) (*emptypb.Empty, error)
 	Delete(context.Context, *BaseRequest) (*emptypb.Empty, error)
 }
 
-// UnimplementedCommentServiceServer should be embedded to have forward compatible implementations.
-type UnimplementedCommentServiceServer struct {
+// UnimplementedUserCommentServiceServer should be embedded to have forward compatible implementations.
+type UnimplementedUserCommentServiceServer struct {
 }
 
-func (UnimplementedCommentServiceServer) Get(context.Context, *CommentRequest) (*Comments, error) {
+func (UnimplementedUserCommentServiceServer) Get(context.Context, *UserCommentRequest) (*Comments, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementedCommentServiceServer) Count(context.Context, *BaseRequest) (*Counts, error) {
+func (UnimplementedUserCommentServiceServer) Count(context.Context, *BaseRequest) (*Counts, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Count not implemented")
 }
-func (UnimplementedCommentServiceServer) Upsert(context.Context, *Comment) (*emptypb.Empty, error) {
+func (UnimplementedUserCommentServiceServer) Upsert(context.Context, *Comment) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Upsert not implemented")
 }
-func (UnimplementedCommentServiceServer) Delete(context.Context, *BaseRequest) (*emptypb.Empty, error) {
+func (UnimplementedUserCommentServiceServer) Delete(context.Context, *BaseRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
 }
 
-// UnsafeCommentServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to CommentServiceServer will
+// UnsafeUserCommentServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to UserCommentServiceServer will
 // result in compilation errors.
-type UnsafeCommentServiceServer interface {
-	mustEmbedUnimplementedCommentServiceServer()
+type UnsafeUserCommentServiceServer interface {
+	mustEmbedUnimplementedUserCommentServiceServer()
 }
 
-func RegisterCommentServiceServer(s grpc.ServiceRegistrar, srv CommentServiceServer) {
-	s.RegisterService(&CommentService_ServiceDesc, srv)
+func RegisterUserCommentServiceServer(s grpc.ServiceRegistrar, srv UserCommentServiceServer) {
+	s.RegisterService(&UserCommentService_ServiceDesc, srv)
 }
 
-func _CommentService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CommentRequest)
+func _UserCommentService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserCommentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommentServiceServer).Get(ctx, in)
+		return srv.(UserCommentServiceServer).Get(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: CommentService_Get_FullMethodName,
+		FullMethod: UserCommentService_Get_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommentServiceServer).Get(ctx, req.(*CommentRequest))
+		return srv.(UserCommentServiceServer).Get(ctx, req.(*UserCommentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CommentService_Count_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCommentService_Count_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BaseRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommentServiceServer).Count(ctx, in)
+		return srv.(UserCommentServiceServer).Count(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: CommentService_Count_FullMethodName,
+		FullMethod: UserCommentService_Count_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommentServiceServer).Count(ctx, req.(*BaseRequest))
+		return srv.(UserCommentServiceServer).Count(ctx, req.(*BaseRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CommentService_Upsert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCommentService_Upsert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Comment)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommentServiceServer).Upsert(ctx, in)
+		return srv.(UserCommentServiceServer).Upsert(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: CommentService_Upsert_FullMethodName,
+		FullMethod: UserCommentService_Upsert_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommentServiceServer).Upsert(ctx, req.(*Comment))
+		return srv.(UserCommentServiceServer).Upsert(ctx, req.(*Comment))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CommentService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UserCommentService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BaseRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommentServiceServer).Delete(ctx, in)
+		return srv.(UserCommentServiceServer).Delete(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: CommentService_Delete_FullMethodName,
+		FullMethod: UserCommentService_Delete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommentServiceServer).Delete(ctx, req.(*BaseRequest))
+		return srv.(UserCommentServiceServer).Delete(ctx, req.(*BaseRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// CommentService_ServiceDesc is the grpc.ServiceDesc for CommentService service.
+// UserCommentService_ServiceDesc is the grpc.ServiceDesc for UserCommentService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var CommentService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "comment.CommentService",
-	HandlerType: (*CommentServiceServer)(nil),
+var UserCommentService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "comment.UserCommentService",
+	HandlerType: (*UserCommentServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Get",
-			Handler:    _CommentService_Get_Handler,
+			Handler:    _UserCommentService_Get_Handler,
 		},
 		{
 			MethodName: "Count",
-			Handler:    _CommentService_Count_Handler,
+			Handler:    _UserCommentService_Count_Handler,
 		},
 		{
 			MethodName: "Upsert",
-			Handler:    _CommentService_Upsert_Handler,
+			Handler:    _UserCommentService_Upsert_Handler,
 		},
 		{
 			MethodName: "Delete",
-			Handler:    _CommentService_Delete_Handler,
+			Handler:    _UserCommentService_Delete_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
