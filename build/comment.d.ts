@@ -41,6 +41,7 @@ export declare enum SourceType {
     COMMENT_ID = 1,
     PROPOSAL_ID = 2,
     DENOM_ID = 3,
+    SUPPORT_TICKET_ID = 4,
     UNRECOGNIZED = -1
 }
 export declare function sourceTypeFromJSON(object: any): SourceType;
@@ -91,6 +92,14 @@ export interface Count {
 }
 export interface Counts {
     Counts: Count[];
+}
+export interface BaseRequest {
+    Network?: Network | undefined;
+    SourceType?: SourceType | undefined;
+    Source?: string | undefined;
+    AccountID?: string | undefined;
+    CommentID: string[];
+    OrganizationID: string;
 }
 export declare const Comment: {
     encode(message: Comment, writer?: _m0.Writer): _m0.Writer;
@@ -855,6 +864,42 @@ export declare const Counts: {
             CommentID?: string | undefined;
         }[]>]: never; }) | undefined;
     } & { [K_5 in Exclude<keyof I_1, "Counts">]: never; }>(object: I_1): Counts;
+};
+export declare const BaseRequest: {
+    encode(message: BaseRequest, writer?: _m0.Writer): _m0.Writer;
+    decode(input: _m0.Reader | Uint8Array, length?: number): BaseRequest;
+    fromJSON(object: any): BaseRequest;
+    toJSON(message: BaseRequest): unknown;
+    create<I extends {
+        Network?: Network | undefined;
+        SourceType?: SourceType | undefined;
+        Source?: string | undefined;
+        AccountID?: string | undefined;
+        CommentID?: string[] | undefined;
+        OrganizationID?: string | undefined;
+    } & {
+        Network?: Network | undefined;
+        SourceType?: SourceType | undefined;
+        Source?: string | undefined;
+        AccountID?: string | undefined;
+        CommentID?: (string[] & string[] & { [K in Exclude<keyof I["CommentID"], keyof string[]>]: never; }) | undefined;
+        OrganizationID?: string | undefined;
+    } & { [K_1 in Exclude<keyof I, keyof BaseRequest>]: never; }>(base?: I | undefined): BaseRequest;
+    fromPartial<I_1 extends {
+        Network?: Network | undefined;
+        SourceType?: SourceType | undefined;
+        Source?: string | undefined;
+        AccountID?: string | undefined;
+        CommentID?: string[] | undefined;
+        OrganizationID?: string | undefined;
+    } & {
+        Network?: Network | undefined;
+        SourceType?: SourceType | undefined;
+        Source?: string | undefined;
+        AccountID?: string | undefined;
+        CommentID?: (string[] & string[] & { [K_2 in Exclude<keyof I_1["CommentID"], keyof string[]>]: never; }) | undefined;
+        OrganizationID?: string | undefined;
+    } & { [K_3 in Exclude<keyof I_1, keyof BaseRequest>]: never; }>(object: I_1): BaseRequest;
 };
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 export type DeepPartial<T> = T extends Builtin ? T : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>> : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>> : T extends {} ? {

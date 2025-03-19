@@ -13,13 +13,14 @@ message Comment {
     string Source = 4; // The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible
     SourceType SourceType = 5; // The item where the reply is on. Can be an NFT, etc, but can also be a comment
     string Content = 6; // Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object
-    string Root = 8; // The root object ID (first non comment ID in the thread)
-    SourceType RootType = 9; // The root comment type (first non comment type in the thread)
-    string OrganizationID = 10; // The organization ID of the comment
-    Status Status = 11;
-    Reason Reason = 12;
-    string Reporter = 13;
-    string DeletionAccount = 14; // Requester of the deletion of this comment, required for ownership checks and process decoupling
+    string Root = 7; // The root object ID (first non comment ID in the thread)
+    SourceType RootType = 8; // The root comment type (first non comment type in the thread)
+    string OrganizationID = 9; // The organization ID of the comment
+
+    Status Status = 50;
+    Reason Reason = 51;
+    string Reporter = 52;
+    string DeletionAccount = 53; // Requester of the deletion of this comment, required for ownership checks and process decoupling
 }
 
 // Supports the return of a tree of comments
@@ -79,4 +80,14 @@ enum SourceType {
     COMMENT_ID = 1;
     PROPOSAL_ID = 2;
     DENOM_ID = 3;
+    SUPPORT_TICKET_ID = 4;
+}
+
+message BaseRequest {
+    optional metadata.Network Network = 1;
+    optional SourceType SourceType = 2;
+    optional string Source = 3;
+    optional string AccountID = 4;
+    repeated string CommentID = 5;
+    string OrganizationID = 6;
 }
