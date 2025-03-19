@@ -2,27 +2,24 @@ syntax="proto3";
 
 package comment;
 
-import "google/protobuf/timestamp.proto";
+import "sologenic/com-fs-utils-lib/models/metadata/metadata.proto";
 
-option go_package = "github.com/sologenic/fs-comment-model;comment";
+option go_package = "github.com/sologenic/com-fs-comment-model;comment";
 
 message Comment {
     string CommentID = 1;
-    string Account = 2;
-    string Network = 3;
+    string AccountID = 2;
+    optional metadata.MetaData MetaData = 3;
     string Source = 4; // The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible
     SourceType SourceType = 5; // The item where the reply is on. Can be an NFT, etc, but can also be a comment
-    google.protobuf.Timestamp CreatedAt = 6;
-    google.protobuf.Timestamp UpdatedAt = 7;
-    string Content = 8; // Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object
-    int64 Upvotes = 9; // Deprecated: Counts are retrieved from the reference system
-    Status Status = 10;
-    Reason Reason = 11;
-    string Reporter = 12;
-    string DeletionAccount = 13; // Requester of the deletion of this comment, required for ownership checks and process decoupling
-    string Root = 14; // The root object ID (first non comment ID in the thread)
-    SourceType RootType = 15; // The root comment type (first non comment type in the thread)
-    repeated string Tags = 16; // Open list of tags (sort of twitter hashtags)
+    string Content = 6; // Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object
+    string Root = 8; // The root object ID (first non comment ID in the thread)
+    SourceType RootType = 9; // The root comment type (first non comment type in the thread)
+    string OrganizationID = 10; // The organization ID of the comment
+    Status Status = 11;
+    Reason Reason = 12;
+    string Reporter = 13;
+    string DeletionAccount = 14; // Requester of the deletion of this comment, required for ownership checks and process decoupling
 }
 
 // Supports the return of a tree of comments
@@ -35,32 +32,6 @@ message Comments {
 message CommentResult {
     repeated Comment Comments = 1;
     optional int32 Offset = 2; // The ID of the next offset if there are more comments for the given select filter
-}
-
-message BaseRequest {
-    string Network = 1;
-    optional SourceType SourceType = 2;
-    optional string Source = 3;
-    optional string Account = 4;
-    repeated string CommentID = 5;
-}
-
-/*
-Get the comments for:
-* SourceType & Source
-* List of commentIDs
-* Account
-*/
-message CommentRequest {
-    BaseRequest BaseRequest = 1;
-    AdminRequest AdminRequest = 2;
-    optional int32 Offset = 3; // Pagination ID of the next comment as returned in the previous request
-    optional Order Order = 4; // The orderby instruction
-}
-
-message AdminRequest {
-    optional Status Status = 1; // The status filter
-    optional string Reporter = 2;
 }
 
 message CommentID {
@@ -92,6 +63,7 @@ enum Status {
     ADMIN_DELETED_CASCADE = 4;
     DELETED = 5; // Deleted by user or moderator
     DELETED_CASCADE = 6; // Deleted by moderator and all children are deleted as well
+    READ = 7; // Read by admin
 }
 
 enum Reason {

@@ -30,13 +30,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CommentServiceClient interface {
-	// get comments using the filter
 	Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error)
-	// count comments
 	Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error)
-	// Upsert a comment
 	Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// Delete a comment: Only used to clean up incorrectly formatted comments (see consumer)
 	Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
@@ -88,13 +84,9 @@ func (c *commentServiceClient) Delete(ctx context.Context, in *BaseRequest, opts
 // All implementations should embed UnimplementedCommentServiceServer
 // for forward compatibility
 type CommentServiceServer interface {
-	// get comments using the filter
 	Get(context.Context, *CommentRequest) (*Comments, error)
-	// count comments
 	Count(context.Context, *BaseRequest) (*Counts, error)
-	// Upsert a comment
 	Upsert(context.Context, *Comment) (*emptypb.Empty, error)
-	// Delete a comment: Only used to clean up incorrectly formatted comments (see consumer)
 	Delete(context.Context, *BaseRequest) (*emptypb.Empty, error)
 }
 

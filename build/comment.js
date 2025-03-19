@@ -6,7 +6,7 @@
 /* eslint-disable */
 import Long from "long";
 import _m0 from "protobufjs/minimal";
-import { Timestamp } from "./google/protobuf/timestamp";
+import { MetaData } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 export const protobufPackage = "comment";
 export var Order;
 (function (Order) {
@@ -56,6 +56,8 @@ export var Status;
     Status[Status["DELETED"] = 5] = "DELETED";
     /** DELETED_CASCADE - Deleted by moderator and all children are deleted as well */
     Status[Status["DELETED_CASCADE"] = 6] = "DELETED_CASCADE";
+    /** READ - Read by admin */
+    Status[Status["READ"] = 7] = "READ";
     Status[Status["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(Status || (Status = {}));
 export function statusFromJSON(object) {
@@ -81,6 +83,9 @@ export function statusFromJSON(object) {
         case 6:
         case "DELETED_CASCADE":
             return Status.DELETED_CASCADE;
+        case 7:
+        case "READ":
+            return Status.READ;
         case -1:
         case "UNRECOGNIZED":
         default:
@@ -103,6 +108,8 @@ export function statusToJSON(object) {
             return "DELETED";
         case Status.DELETED_CASCADE:
             return "DELETED_CASCADE";
+        case Status.READ:
+            return "READ";
         case Status.UNRECOGNIZED:
         default:
             return "UNRECOGNIZED";
@@ -204,21 +211,18 @@ export function sourceTypeToJSON(object) {
 function createBaseComment() {
     return {
         CommentID: "",
-        Account: "",
-        Network: "",
+        AccountID: "",
+        MetaData: undefined,
         Source: "",
         SourceType: 0,
-        CreatedAt: undefined,
-        UpdatedAt: undefined,
         Content: "",
-        Upvotes: 0,
+        Root: "",
+        RootType: 0,
+        OrganizationID: "",
         Status: 0,
         Reason: 0,
         Reporter: "",
         DeletionAccount: "",
-        Root: "",
-        RootType: 0,
-        Tags: [],
     };
 }
 export const Comment = {
@@ -226,11 +230,11 @@ export const Comment = {
         if (message.CommentID !== "") {
             writer.uint32(10).string(message.CommentID);
         }
-        if (message.Account !== "") {
-            writer.uint32(18).string(message.Account);
+        if (message.AccountID !== "") {
+            writer.uint32(18).string(message.AccountID);
         }
-        if (message.Network !== "") {
-            writer.uint32(26).string(message.Network);
+        if (message.MetaData !== undefined) {
+            MetaData.encode(message.MetaData, writer.uint32(26).fork()).ldelim();
         }
         if (message.Source !== "") {
             writer.uint32(34).string(message.Source);
@@ -238,38 +242,29 @@ export const Comment = {
         if (message.SourceType !== 0) {
             writer.uint32(40).int32(message.SourceType);
         }
-        if (message.CreatedAt !== undefined) {
-            Timestamp.encode(toTimestamp(message.CreatedAt), writer.uint32(50).fork()).ldelim();
-        }
-        if (message.UpdatedAt !== undefined) {
-            Timestamp.encode(toTimestamp(message.UpdatedAt), writer.uint32(58).fork()).ldelim();
-        }
         if (message.Content !== "") {
-            writer.uint32(66).string(message.Content);
-        }
-        if (message.Upvotes !== 0) {
-            writer.uint32(72).int64(message.Upvotes);
-        }
-        if (message.Status !== 0) {
-            writer.uint32(80).int32(message.Status);
-        }
-        if (message.Reason !== 0) {
-            writer.uint32(88).int32(message.Reason);
-        }
-        if (message.Reporter !== "") {
-            writer.uint32(98).string(message.Reporter);
-        }
-        if (message.DeletionAccount !== "") {
-            writer.uint32(106).string(message.DeletionAccount);
+            writer.uint32(50).string(message.Content);
         }
         if (message.Root !== "") {
-            writer.uint32(114).string(message.Root);
+            writer.uint32(66).string(message.Root);
         }
         if (message.RootType !== 0) {
-            writer.uint32(120).int32(message.RootType);
+            writer.uint32(72).int32(message.RootType);
         }
-        for (const v of message.Tags) {
-            writer.uint32(130).string(v);
+        if (message.OrganizationID !== "") {
+            writer.uint32(82).string(message.OrganizationID);
+        }
+        if (message.Status !== 0) {
+            writer.uint32(88).int32(message.Status);
+        }
+        if (message.Reason !== 0) {
+            writer.uint32(96).int32(message.Reason);
+        }
+        if (message.Reporter !== "") {
+            writer.uint32(106).string(message.Reporter);
+        }
+        if (message.DeletionAccount !== "") {
+            writer.uint32(114).string(message.DeletionAccount);
         }
         return writer;
     },
@@ -290,13 +285,13 @@ export const Comment = {
                     if (tag !== 18) {
                         break;
                     }
-                    message.Account = reader.string();
+                    message.AccountID = reader.string();
                     continue;
                 case 3:
                     if (tag !== 26) {
                         break;
                     }
-                    message.Network = reader.string();
+                    message.MetaData = MetaData.decode(reader, reader.uint32());
                     continue;
                 case 4:
                     if (tag !== 34) {
@@ -314,67 +309,49 @@ export const Comment = {
                     if (tag !== 50) {
                         break;
                     }
-                    message.CreatedAt = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
-                    continue;
-                case 7:
-                    if (tag !== 58) {
-                        break;
-                    }
-                    message.UpdatedAt = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+                    message.Content = reader.string();
                     continue;
                 case 8:
                     if (tag !== 66) {
                         break;
                     }
-                    message.Content = reader.string();
+                    message.Root = reader.string();
                     continue;
                 case 9:
                     if (tag !== 72) {
                         break;
                     }
-                    message.Upvotes = longToNumber(reader.int64());
+                    message.RootType = reader.int32();
                     continue;
                 case 10:
-                    if (tag !== 80) {
+                    if (tag !== 82) {
                         break;
                     }
-                    message.Status = reader.int32();
+                    message.OrganizationID = reader.string();
                     continue;
                 case 11:
                     if (tag !== 88) {
                         break;
                     }
-                    message.Reason = reader.int32();
+                    message.Status = reader.int32();
                     continue;
                 case 12:
-                    if (tag !== 98) {
+                    if (tag !== 96) {
                         break;
                     }
-                    message.Reporter = reader.string();
+                    message.Reason = reader.int32();
                     continue;
                 case 13:
                     if (tag !== 106) {
                         break;
                     }
-                    message.DeletionAccount = reader.string();
+                    message.Reporter = reader.string();
                     continue;
                 case 14:
                     if (tag !== 114) {
                         break;
                     }
-                    message.Root = reader.string();
-                    continue;
-                case 15:
-                    if (tag !== 120) {
-                        break;
-                    }
-                    message.RootType = reader.int32();
-                    continue;
-                case 16:
-                    if (tag !== 130) {
-                        break;
-                    }
-                    message.Tags.push(reader.string());
+                    message.DeletionAccount = reader.string();
                     continue;
             }
             if ((tag & 7) === 4 || tag === 0) {
@@ -387,34 +364,30 @@ export const Comment = {
     fromJSON(object) {
         return {
             CommentID: isSet(object.CommentID) ? globalThis.String(object.CommentID) : "",
-            Account: isSet(object.Account) ? globalThis.String(object.Account) : "",
-            Network: isSet(object.Network) ? globalThis.String(object.Network) : "",
+            AccountID: isSet(object.AccountID) ? globalThis.String(object.AccountID) : "",
+            MetaData: isSet(object.MetaData) ? MetaData.fromJSON(object.MetaData) : undefined,
             Source: isSet(object.Source) ? globalThis.String(object.Source) : "",
             SourceType: isSet(object.SourceType) ? sourceTypeFromJSON(object.SourceType) : 0,
-            CreatedAt: isSet(object.CreatedAt) ? fromJsonTimestamp(object.CreatedAt) : undefined,
-            UpdatedAt: isSet(object.UpdatedAt) ? fromJsonTimestamp(object.UpdatedAt) : undefined,
             Content: isSet(object.Content) ? globalThis.String(object.Content) : "",
-            Upvotes: isSet(object.Upvotes) ? globalThis.Number(object.Upvotes) : 0,
+            Root: isSet(object.Root) ? globalThis.String(object.Root) : "",
+            RootType: isSet(object.RootType) ? sourceTypeFromJSON(object.RootType) : 0,
+            OrganizationID: isSet(object.OrganizationID) ? globalThis.String(object.OrganizationID) : "",
             Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
             Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
             Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
             DeletionAccount: isSet(object.DeletionAccount) ? globalThis.String(object.DeletionAccount) : "",
-            Root: isSet(object.Root) ? globalThis.String(object.Root) : "",
-            RootType: isSet(object.RootType) ? sourceTypeFromJSON(object.RootType) : 0,
-            Tags: globalThis.Array.isArray(object === null || object === void 0 ? void 0 : object.Tags) ? object.Tags.map((e) => globalThis.String(e)) : [],
         };
     },
     toJSON(message) {
-        var _a;
         const obj = {};
         if (message.CommentID !== "") {
             obj.CommentID = message.CommentID;
         }
-        if (message.Account !== "") {
-            obj.Account = message.Account;
+        if (message.AccountID !== "") {
+            obj.AccountID = message.AccountID;
         }
-        if (message.Network !== "") {
-            obj.Network = message.Network;
+        if (message.MetaData !== undefined) {
+            obj.MetaData = MetaData.toJSON(message.MetaData);
         }
         if (message.Source !== "") {
             obj.Source = message.Source;
@@ -422,17 +395,17 @@ export const Comment = {
         if (message.SourceType !== 0) {
             obj.SourceType = sourceTypeToJSON(message.SourceType);
         }
-        if (message.CreatedAt !== undefined) {
-            obj.CreatedAt = message.CreatedAt.toISOString();
-        }
-        if (message.UpdatedAt !== undefined) {
-            obj.UpdatedAt = message.UpdatedAt.toISOString();
-        }
         if (message.Content !== "") {
             obj.Content = message.Content;
         }
-        if (message.Upvotes !== 0) {
-            obj.Upvotes = Math.round(message.Upvotes);
+        if (message.Root !== "") {
+            obj.Root = message.Root;
+        }
+        if (message.RootType !== 0) {
+            obj.RootType = sourceTypeToJSON(message.RootType);
+        }
+        if (message.OrganizationID !== "") {
+            obj.OrganizationID = message.OrganizationID;
         }
         if (message.Status !== 0) {
             obj.Status = statusToJSON(message.Status);
@@ -446,39 +419,29 @@ export const Comment = {
         if (message.DeletionAccount !== "") {
             obj.DeletionAccount = message.DeletionAccount;
         }
-        if (message.Root !== "") {
-            obj.Root = message.Root;
-        }
-        if (message.RootType !== 0) {
-            obj.RootType = sourceTypeToJSON(message.RootType);
-        }
-        if ((_a = message.Tags) === null || _a === void 0 ? void 0 : _a.length) {
-            obj.Tags = message.Tags;
-        }
         return obj;
     },
     create(base) {
         return Comment.fromPartial(base !== null && base !== void 0 ? base : {});
     },
     fromPartial(object) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         const message = createBaseComment();
         message.CommentID = (_a = object.CommentID) !== null && _a !== void 0 ? _a : "";
-        message.Account = (_b = object.Account) !== null && _b !== void 0 ? _b : "";
-        message.Network = (_c = object.Network) !== null && _c !== void 0 ? _c : "";
-        message.Source = (_d = object.Source) !== null && _d !== void 0 ? _d : "";
-        message.SourceType = (_e = object.SourceType) !== null && _e !== void 0 ? _e : 0;
-        message.CreatedAt = (_f = object.CreatedAt) !== null && _f !== void 0 ? _f : undefined;
-        message.UpdatedAt = (_g = object.UpdatedAt) !== null && _g !== void 0 ? _g : undefined;
-        message.Content = (_h = object.Content) !== null && _h !== void 0 ? _h : "";
-        message.Upvotes = (_j = object.Upvotes) !== null && _j !== void 0 ? _j : 0;
-        message.Status = (_k = object.Status) !== null && _k !== void 0 ? _k : 0;
-        message.Reason = (_l = object.Reason) !== null && _l !== void 0 ? _l : 0;
-        message.Reporter = (_m = object.Reporter) !== null && _m !== void 0 ? _m : "";
-        message.DeletionAccount = (_o = object.DeletionAccount) !== null && _o !== void 0 ? _o : "";
-        message.Root = (_p = object.Root) !== null && _p !== void 0 ? _p : "";
-        message.RootType = (_q = object.RootType) !== null && _q !== void 0 ? _q : 0;
-        message.Tags = ((_r = object.Tags) === null || _r === void 0 ? void 0 : _r.map((e) => e)) || [];
+        message.AccountID = (_b = object.AccountID) !== null && _b !== void 0 ? _b : "";
+        message.MetaData = (object.MetaData !== undefined && object.MetaData !== null)
+            ? MetaData.fromPartial(object.MetaData)
+            : undefined;
+        message.Source = (_c = object.Source) !== null && _c !== void 0 ? _c : "";
+        message.SourceType = (_d = object.SourceType) !== null && _d !== void 0 ? _d : 0;
+        message.Content = (_e = object.Content) !== null && _e !== void 0 ? _e : "";
+        message.Root = (_f = object.Root) !== null && _f !== void 0 ? _f : "";
+        message.RootType = (_g = object.RootType) !== null && _g !== void 0 ? _g : 0;
+        message.OrganizationID = (_h = object.OrganizationID) !== null && _h !== void 0 ? _h : "";
+        message.Status = (_j = object.Status) !== null && _j !== void 0 ? _j : 0;
+        message.Reason = (_k = object.Reason) !== null && _k !== void 0 ? _k : 0;
+        message.Reporter = (_l = object.Reporter) !== null && _l !== void 0 ? _l : "";
+        message.DeletionAccount = (_m = object.DeletionAccount) !== null && _m !== void 0 ? _m : "";
         return message;
     },
 };
@@ -603,284 +566,6 @@ export const CommentResult = {
         const message = createBaseCommentResult();
         message.Comments = ((_a = object.Comments) === null || _a === void 0 ? void 0 : _a.map((e) => Comment.fromPartial(e))) || [];
         message.Offset = (_b = object.Offset) !== null && _b !== void 0 ? _b : undefined;
-        return message;
-    },
-};
-function createBaseBaseRequest() {
-    return { Network: "", SourceType: undefined, Source: undefined, Account: undefined, CommentID: [] };
-}
-export const BaseRequest = {
-    encode(message, writer = _m0.Writer.create()) {
-        if (message.Network !== "") {
-            writer.uint32(10).string(message.Network);
-        }
-        if (message.SourceType !== undefined) {
-            writer.uint32(16).int32(message.SourceType);
-        }
-        if (message.Source !== undefined) {
-            writer.uint32(26).string(message.Source);
-        }
-        if (message.Account !== undefined) {
-            writer.uint32(34).string(message.Account);
-        }
-        for (const v of message.CommentID) {
-            writer.uint32(42).string(v);
-        }
-        return writer;
-    },
-    decode(input, length) {
-        const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
-        let end = length === undefined ? reader.len : reader.pos + length;
-        const message = createBaseBaseRequest();
-        while (reader.pos < end) {
-            const tag = reader.uint32();
-            switch (tag >>> 3) {
-                case 1:
-                    if (tag !== 10) {
-                        break;
-                    }
-                    message.Network = reader.string();
-                    continue;
-                case 2:
-                    if (tag !== 16) {
-                        break;
-                    }
-                    message.SourceType = reader.int32();
-                    continue;
-                case 3:
-                    if (tag !== 26) {
-                        break;
-                    }
-                    message.Source = reader.string();
-                    continue;
-                case 4:
-                    if (tag !== 34) {
-                        break;
-                    }
-                    message.Account = reader.string();
-                    continue;
-                case 5:
-                    if (tag !== 42) {
-                        break;
-                    }
-                    message.CommentID.push(reader.string());
-                    continue;
-            }
-            if ((tag & 7) === 4 || tag === 0) {
-                break;
-            }
-            reader.skipType(tag & 7);
-        }
-        return message;
-    },
-    fromJSON(object) {
-        return {
-            Network: isSet(object.Network) ? globalThis.String(object.Network) : "",
-            SourceType: isSet(object.SourceType) ? sourceTypeFromJSON(object.SourceType) : undefined,
-            Source: isSet(object.Source) ? globalThis.String(object.Source) : undefined,
-            Account: isSet(object.Account) ? globalThis.String(object.Account) : undefined,
-            CommentID: globalThis.Array.isArray(object === null || object === void 0 ? void 0 : object.CommentID)
-                ? object.CommentID.map((e) => globalThis.String(e))
-                : [],
-        };
-    },
-    toJSON(message) {
-        var _a;
-        const obj = {};
-        if (message.Network !== "") {
-            obj.Network = message.Network;
-        }
-        if (message.SourceType !== undefined) {
-            obj.SourceType = sourceTypeToJSON(message.SourceType);
-        }
-        if (message.Source !== undefined) {
-            obj.Source = message.Source;
-        }
-        if (message.Account !== undefined) {
-            obj.Account = message.Account;
-        }
-        if ((_a = message.CommentID) === null || _a === void 0 ? void 0 : _a.length) {
-            obj.CommentID = message.CommentID;
-        }
-        return obj;
-    },
-    create(base) {
-        return BaseRequest.fromPartial(base !== null && base !== void 0 ? base : {});
-    },
-    fromPartial(object) {
-        var _a, _b, _c, _d, _e;
-        const message = createBaseBaseRequest();
-        message.Network = (_a = object.Network) !== null && _a !== void 0 ? _a : "";
-        message.SourceType = (_b = object.SourceType) !== null && _b !== void 0 ? _b : undefined;
-        message.Source = (_c = object.Source) !== null && _c !== void 0 ? _c : undefined;
-        message.Account = (_d = object.Account) !== null && _d !== void 0 ? _d : undefined;
-        message.CommentID = ((_e = object.CommentID) === null || _e === void 0 ? void 0 : _e.map((e) => e)) || [];
-        return message;
-    },
-};
-function createBaseCommentRequest() {
-    return { BaseRequest: undefined, AdminRequest: undefined, Offset: undefined, Order: undefined };
-}
-export const CommentRequest = {
-    encode(message, writer = _m0.Writer.create()) {
-        if (message.BaseRequest !== undefined) {
-            BaseRequest.encode(message.BaseRequest, writer.uint32(10).fork()).ldelim();
-        }
-        if (message.AdminRequest !== undefined) {
-            AdminRequest.encode(message.AdminRequest, writer.uint32(18).fork()).ldelim();
-        }
-        if (message.Offset !== undefined) {
-            writer.uint32(24).int32(message.Offset);
-        }
-        if (message.Order !== undefined) {
-            writer.uint32(32).int32(message.Order);
-        }
-        return writer;
-    },
-    decode(input, length) {
-        const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
-        let end = length === undefined ? reader.len : reader.pos + length;
-        const message = createBaseCommentRequest();
-        while (reader.pos < end) {
-            const tag = reader.uint32();
-            switch (tag >>> 3) {
-                case 1:
-                    if (tag !== 10) {
-                        break;
-                    }
-                    message.BaseRequest = BaseRequest.decode(reader, reader.uint32());
-                    continue;
-                case 2:
-                    if (tag !== 18) {
-                        break;
-                    }
-                    message.AdminRequest = AdminRequest.decode(reader, reader.uint32());
-                    continue;
-                case 3:
-                    if (tag !== 24) {
-                        break;
-                    }
-                    message.Offset = reader.int32();
-                    continue;
-                case 4:
-                    if (tag !== 32) {
-                        break;
-                    }
-                    message.Order = reader.int32();
-                    continue;
-            }
-            if ((tag & 7) === 4 || tag === 0) {
-                break;
-            }
-            reader.skipType(tag & 7);
-        }
-        return message;
-    },
-    fromJSON(object) {
-        return {
-            BaseRequest: isSet(object.BaseRequest) ? BaseRequest.fromJSON(object.BaseRequest) : undefined,
-            AdminRequest: isSet(object.AdminRequest) ? AdminRequest.fromJSON(object.AdminRequest) : undefined,
-            Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
-            Order: isSet(object.Order) ? orderFromJSON(object.Order) : undefined,
-        };
-    },
-    toJSON(message) {
-        const obj = {};
-        if (message.BaseRequest !== undefined) {
-            obj.BaseRequest = BaseRequest.toJSON(message.BaseRequest);
-        }
-        if (message.AdminRequest !== undefined) {
-            obj.AdminRequest = AdminRequest.toJSON(message.AdminRequest);
-        }
-        if (message.Offset !== undefined) {
-            obj.Offset = Math.round(message.Offset);
-        }
-        if (message.Order !== undefined) {
-            obj.Order = orderToJSON(message.Order);
-        }
-        return obj;
-    },
-    create(base) {
-        return CommentRequest.fromPartial(base !== null && base !== void 0 ? base : {});
-    },
-    fromPartial(object) {
-        var _a, _b;
-        const message = createBaseCommentRequest();
-        message.BaseRequest = (object.BaseRequest !== undefined && object.BaseRequest !== null)
-            ? BaseRequest.fromPartial(object.BaseRequest)
-            : undefined;
-        message.AdminRequest = (object.AdminRequest !== undefined && object.AdminRequest !== null)
-            ? AdminRequest.fromPartial(object.AdminRequest)
-            : undefined;
-        message.Offset = (_a = object.Offset) !== null && _a !== void 0 ? _a : undefined;
-        message.Order = (_b = object.Order) !== null && _b !== void 0 ? _b : undefined;
-        return message;
-    },
-};
-function createBaseAdminRequest() {
-    return { Status: undefined, Reporter: undefined };
-}
-export const AdminRequest = {
-    encode(message, writer = _m0.Writer.create()) {
-        if (message.Status !== undefined) {
-            writer.uint32(8).int32(message.Status);
-        }
-        if (message.Reporter !== undefined) {
-            writer.uint32(18).string(message.Reporter);
-        }
-        return writer;
-    },
-    decode(input, length) {
-        const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
-        let end = length === undefined ? reader.len : reader.pos + length;
-        const message = createBaseAdminRequest();
-        while (reader.pos < end) {
-            const tag = reader.uint32();
-            switch (tag >>> 3) {
-                case 1:
-                    if (tag !== 8) {
-                        break;
-                    }
-                    message.Status = reader.int32();
-                    continue;
-                case 2:
-                    if (tag !== 18) {
-                        break;
-                    }
-                    message.Reporter = reader.string();
-                    continue;
-            }
-            if ((tag & 7) === 4 || tag === 0) {
-                break;
-            }
-            reader.skipType(tag & 7);
-        }
-        return message;
-    },
-    fromJSON(object) {
-        return {
-            Status: isSet(object.Status) ? statusFromJSON(object.Status) : undefined,
-            Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : undefined,
-        };
-    },
-    toJSON(message) {
-        const obj = {};
-        if (message.Status !== undefined) {
-            obj.Status = statusToJSON(message.Status);
-        }
-        if (message.Reporter !== undefined) {
-            obj.Reporter = message.Reporter;
-        }
-        return obj;
-    },
-    create(base) {
-        return AdminRequest.fromPartial(base !== null && base !== void 0 ? base : {});
-    },
-    fromPartial(object) {
-        var _a, _b;
-        const message = createBaseAdminRequest();
-        message.Status = (_a = object.Status) !== null && _a !== void 0 ? _a : undefined;
-        message.Reporter = (_b = object.Reporter) !== null && _b !== void 0 ? _b : undefined;
         return message;
     },
 };
@@ -1084,27 +769,6 @@ export const Counts = {
         return message;
     },
 };
-function toTimestamp(date) {
-    const seconds = Math.trunc(date.getTime() / 1000);
-    const nanos = (date.getTime() % 1000) * 1000000;
-    return { seconds, nanos };
-}
-function fromTimestamp(t) {
-    let millis = (t.seconds || 0) * 1000;
-    millis += (t.nanos || 0) / 1000000;
-    return new globalThis.Date(millis);
-}
-function fromJsonTimestamp(o) {
-    if (o instanceof globalThis.Date) {
-        return o;
-    }
-    else if (typeof o === "string") {
-        return new globalThis.Date(o);
-    }
-    else {
-        return fromTimestamp(Timestamp.fromJSON(o));
-    }
-}
 function longToNumber(long) {
     if (long.gt(globalThis.Number.MAX_SAFE_INTEGER)) {
         throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");

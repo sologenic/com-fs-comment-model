@@ -5,18 +5,37 @@ package comment;
 import "google/protobuf/Empty.proto";
 import "comment.proto";
 
-option go_package = "github.com/sologenic/fs-comment-model;comment";
+option go_package = "github.com/sologenic/com-fs-comment-model;comment";
 
 service CommentService {
-    // get comments using the filter
     rpc Get(CommentRequest) returns (Comments) {}
-
-    // count comments
     rpc Count(BaseRequest) returns (Counts) {} 
-
-    // Upsert a comment
     rpc Upsert(Comment) returns (google.protobuf.Empty) {}
-
-    // Delete a comment: Only used to clean up incorrectly formatted comments (see consumer)
     rpc Delete(BaseRequest) returns (google.protobuf.Empty) {}
+}
+
+/*
+Get the comments for:
+    - SourceType & Source
+    - List of commentIDs
+    - Account
+*/
+message CommentRequest {
+    BaseRequest BaseRequest = 1;
+    AdminRequest AdminRequest = 2;
+    optional int32 Offset = 3; // Pagination ID of the next comment as returned in the previous request
+    optional Order Order = 4; // The orderby instruction
+}
+
+message BaseRequest {
+    string Network = 1;
+    optional SourceType SourceType = 2;
+    optional string Source = 3;
+    optional string Account = 4;
+    repeated string CommentID = 5;
+}
+
+message AdminRequest {
+    optional Status Status = 1; // The status filter
+    optional string Reporter = 2;
 }

@@ -1,11 +1,10 @@
 module github.com/sologenic/com-fs-comment-model
 
-go 1.22.0
-
-toolchain go1.23.7
+go 1.23.7
 
 require (
 	github.com/sologenic/com-fs-utils-lib/go/grpc-client v0.0.0-20250314155456-e14d49a8b728
+	github.com/sologenic/com-fs-utils-lib/models/metadata v0.0.0-20250314155456-e14d49a8b728
 	google.golang.org/grpc v1.71.0
 	google.golang.org/protobuf v1.36.5
 )

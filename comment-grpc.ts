@@ -17,14 +17,363 @@ import {
   type ServiceError,
   type UntypedServiceImplementation,
 } from "@grpc/grpc-js";
-import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
+import _m0 from "protobufjs/minimal";
+import {
+  Comment,
+  Comments,
+  Counts,
+  Order,
+  orderFromJSON,
+  orderToJSON,
+  SourceType,
+  sourceTypeFromJSON,
+  sourceTypeToJSON,
+  Status,
+  statusFromJSON,
+  statusToJSON,
+} from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 
 export const protobufPackage = "comment";
 
+/**
+ * Get the comments for:
+ * - SourceType & Source
+ * - List of commentIDs
+ * - Account
+ */
+export interface CommentRequest {
+  BaseRequest: BaseRequest | undefined;
+  AdminRequest:
+    | AdminRequest
+    | undefined;
+  /** Pagination ID of the next comment as returned in the previous request */
+  Offset?:
+    | number
+    | undefined;
+  /** The orderby instruction */
+  Order?: Order | undefined;
+}
+
+export interface BaseRequest {
+  Network: string;
+  SourceType?: SourceType | undefined;
+  Source?: string | undefined;
+  Account?: string | undefined;
+  CommentID: string[];
+}
+
+export interface AdminRequest {
+  /** The status filter */
+  Status?: Status | undefined;
+  Reporter?: string | undefined;
+}
+
+function createBaseCommentRequest(): CommentRequest {
+  return { BaseRequest: undefined, AdminRequest: undefined, Offset: undefined, Order: undefined };
+}
+
+export const CommentRequest = {
+  encode(message: CommentRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.BaseRequest !== undefined) {
+      BaseRequest.encode(message.BaseRequest, writer.uint32(10).fork()).ldelim();
+    }
+    if (message.AdminRequest !== undefined) {
+      AdminRequest.encode(message.AdminRequest, writer.uint32(18).fork()).ldelim();
+    }
+    if (message.Offset !== undefined) {
+      writer.uint32(24).int32(message.Offset);
+    }
+    if (message.Order !== undefined) {
+      writer.uint32(32).int32(message.Order);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): CommentRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCommentRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.BaseRequest = BaseRequest.decode(reader, reader.uint32());
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.AdminRequest = AdminRequest.decode(reader, reader.uint32());
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.Offset = reader.int32();
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.Order = reader.int32() as any;
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): CommentRequest {
+    return {
+      BaseRequest: isSet(object.BaseRequest) ? BaseRequest.fromJSON(object.BaseRequest) : undefined,
+      AdminRequest: isSet(object.AdminRequest) ? AdminRequest.fromJSON(object.AdminRequest) : undefined,
+      Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
+      Order: isSet(object.Order) ? orderFromJSON(object.Order) : undefined,
+    };
+  },
+
+  toJSON(message: CommentRequest): unknown {
+    const obj: any = {};
+    if (message.BaseRequest !== undefined) {
+      obj.BaseRequest = BaseRequest.toJSON(message.BaseRequest);
+    }
+    if (message.AdminRequest !== undefined) {
+      obj.AdminRequest = AdminRequest.toJSON(message.AdminRequest);
+    }
+    if (message.Offset !== undefined) {
+      obj.Offset = Math.round(message.Offset);
+    }
+    if (message.Order !== undefined) {
+      obj.Order = orderToJSON(message.Order);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<CommentRequest>, I>>(base?: I): CommentRequest {
+    return CommentRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<CommentRequest>, I>>(object: I): CommentRequest {
+    const message = createBaseCommentRequest();
+    message.BaseRequest = (object.BaseRequest !== undefined && object.BaseRequest !== null)
+      ? BaseRequest.fromPartial(object.BaseRequest)
+      : undefined;
+    message.AdminRequest = (object.AdminRequest !== undefined && object.AdminRequest !== null)
+      ? AdminRequest.fromPartial(object.AdminRequest)
+      : undefined;
+    message.Offset = object.Offset ?? undefined;
+    message.Order = object.Order ?? undefined;
+    return message;
+  },
+};
+
+function createBaseBaseRequest(): BaseRequest {
+  return { Network: "", SourceType: undefined, Source: undefined, Account: undefined, CommentID: [] };
+}
+
+export const BaseRequest = {
+  encode(message: BaseRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.Network !== "") {
+      writer.uint32(10).string(message.Network);
+    }
+    if (message.SourceType !== undefined) {
+      writer.uint32(16).int32(message.SourceType);
+    }
+    if (message.Source !== undefined) {
+      writer.uint32(26).string(message.Source);
+    }
+    if (message.Account !== undefined) {
+      writer.uint32(34).string(message.Account);
+    }
+    for (const v of message.CommentID) {
+      writer.uint32(42).string(v!);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): BaseRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBaseRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.Network = reader.string();
+          continue;
+        case 2:
+          if (tag !== 16) {
+            break;
+          }
+
+          message.SourceType = reader.int32() as any;
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.Source = reader.string();
+          continue;
+        case 4:
+          if (tag !== 34) {
+            break;
+          }
+
+          message.Account = reader.string();
+          continue;
+        case 5:
+          if (tag !== 42) {
+            break;
+          }
+
+          message.CommentID.push(reader.string());
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): BaseRequest {
+    return {
+      Network: isSet(object.Network) ? globalThis.String(object.Network) : "",
+      SourceType: isSet(object.SourceType) ? sourceTypeFromJSON(object.SourceType) : undefined,
+      Source: isSet(object.Source) ? globalThis.String(object.Source) : undefined,
+      Account: isSet(object.Account) ? globalThis.String(object.Account) : undefined,
+      CommentID: globalThis.Array.isArray(object?.CommentID)
+        ? object.CommentID.map((e: any) => globalThis.String(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BaseRequest): unknown {
+    const obj: any = {};
+    if (message.Network !== "") {
+      obj.Network = message.Network;
+    }
+    if (message.SourceType !== undefined) {
+      obj.SourceType = sourceTypeToJSON(message.SourceType);
+    }
+    if (message.Source !== undefined) {
+      obj.Source = message.Source;
+    }
+    if (message.Account !== undefined) {
+      obj.Account = message.Account;
+    }
+    if (message.CommentID?.length) {
+      obj.CommentID = message.CommentID;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<BaseRequest>, I>>(base?: I): BaseRequest {
+    return BaseRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<BaseRequest>, I>>(object: I): BaseRequest {
+    const message = createBaseBaseRequest();
+    message.Network = object.Network ?? "";
+    message.SourceType = object.SourceType ?? undefined;
+    message.Source = object.Source ?? undefined;
+    message.Account = object.Account ?? undefined;
+    message.CommentID = object.CommentID?.map((e) => e) || [];
+    return message;
+  },
+};
+
+function createBaseAdminRequest(): AdminRequest {
+  return { Status: undefined, Reporter: undefined };
+}
+
+export const AdminRequest = {
+  encode(message: AdminRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.Status !== undefined) {
+      writer.uint32(8).int32(message.Status);
+    }
+    if (message.Reporter !== undefined) {
+      writer.uint32(18).string(message.Reporter);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): AdminRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAdminRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 8) {
+            break;
+          }
+
+          message.Status = reader.int32() as any;
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.Reporter = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AdminRequest {
+    return {
+      Status: isSet(object.Status) ? statusFromJSON(object.Status) : undefined,
+      Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : undefined,
+    };
+  },
+
+  toJSON(message: AdminRequest): unknown {
+    const obj: any = {};
+    if (message.Status !== undefined) {
+      obj.Status = statusToJSON(message.Status);
+    }
+    if (message.Reporter !== undefined) {
+      obj.Reporter = message.Reporter;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AdminRequest>, I>>(base?: I): AdminRequest {
+    return AdminRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AdminRequest>, I>>(object: I): AdminRequest {
+    const message = createBaseAdminRequest();
+    message.Status = object.Status ?? undefined;
+    message.Reporter = object.Reporter ?? undefined;
+    return message;
+  },
+};
+
 export type CommentServiceService = typeof CommentServiceService;
 export const CommentServiceService = {
-  /** get comments using the filter */
   get: {
     path: "/comment.CommentService/Get",
     requestStream: false,
@@ -34,7 +383,6 @@ export const CommentServiceService = {
     responseSerialize: (value: Comments) => Buffer.from(Comments.encode(value).finish()),
     responseDeserialize: (value: Buffer) => Comments.decode(value),
   },
-  /** count comments */
   count: {
     path: "/comment.CommentService/Count",
     requestStream: false,
@@ -44,7 +392,6 @@ export const CommentServiceService = {
     responseSerialize: (value: Counts) => Buffer.from(Counts.encode(value).finish()),
     responseDeserialize: (value: Buffer) => Counts.decode(value),
   },
-  /** Upsert a comment */
   upsert: {
     path: "/comment.CommentService/Upsert",
     requestStream: false,
@@ -54,7 +401,6 @@ export const CommentServiceService = {
     responseSerialize: (value: Empty) => Buffer.from(Empty.encode(value).finish()),
     responseDeserialize: (value: Buffer) => Empty.decode(value),
   },
-  /** Delete a comment: Only used to clean up incorrectly formatted comments (see consumer) */
   delete: {
     path: "/comment.CommentService/Delete",
     requestStream: false,
@@ -67,18 +413,13 @@ export const CommentServiceService = {
 } as const;
 
 export interface CommentServiceServer extends UntypedServiceImplementation {
-  /** get comments using the filter */
   get: handleUnaryCall<CommentRequest, Comments>;
-  /** count comments */
   count: handleUnaryCall<BaseRequest, Counts>;
-  /** Upsert a comment */
   upsert: handleUnaryCall<Comment, Empty>;
-  /** Delete a comment: Only used to clean up incorrectly formatted comments (see consumer) */
   delete: handleUnaryCall<BaseRequest, Empty>;
 }
 
 export interface CommentServiceClient extends Client {
-  /** get comments using the filter */
   get(request: CommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
   get(
     request: CommentRequest,
@@ -91,7 +432,6 @@ export interface CommentServiceClient extends Client {
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Comments) => void,
   ): ClientUnaryCall;
-  /** count comments */
   count(request: BaseRequest, callback: (error: ServiceError | null, response: Counts) => void): ClientUnaryCall;
   count(
     request: BaseRequest,
@@ -104,7 +444,6 @@ export interface CommentServiceClient extends Client {
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Counts) => void,
   ): ClientUnaryCall;
-  /** Upsert a comment */
   upsert(request: Comment, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
   upsert(
     request: Comment,
@@ -117,7 +456,6 @@ export interface CommentServiceClient extends Client {
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Empty) => void,
   ): ClientUnaryCall;
-  /** Delete a comment: Only used to clean up incorrectly formatted comments (see consumer) */
   delete(request: BaseRequest, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
   delete(
     request: BaseRequest,
@@ -140,3 +478,19 @@ export const CommentServiceClient = makeGenericClientConstructor(
   service: typeof CommentServiceService;
   serviceName: string;
 };
+
+type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
+
+type KeysOfUnion<T> = T extends T ? keyof T : never;
+export type Exact<P, I extends P> = P extends Builtin ? P
+  : P & { [K in keyof P]: Exact<P[K], I[K]> } & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+
+function isSet(value: any): boolean {
+  return value !== null && value !== undefined;
+}

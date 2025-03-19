@@ -1,0 +1,5 @@
+syntax="proto3";
+
+package comment;
+
+// TODO: implement after user comment service

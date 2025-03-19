@@ -1,4 +1,5 @@
 import _m0 from "protobufjs/minimal";
+import { MetaData } from "./sologenic/com-fs-utils-lib/models/metadata/metadata";
 export declare const protobufPackage = "comment";
 export declare enum Order {
     NOT_USED = 0,
@@ -18,6 +19,8 @@ export declare enum Status {
     DELETED = 5,
     /** DELETED_CASCADE - Deleted by moderator and all children are deleted as well */
     DELETED_CASCADE = 6,
+    /** READ - Read by admin */
+    READ = 7,
     UNRECOGNIZED = -1
 }
 export declare function statusFromJSON(object: any): Status;
@@ -44,29 +47,25 @@ export declare function sourceTypeFromJSON(object: any): SourceType;
 export declare function sourceTypeToJSON(object: SourceType): string;
 export interface Comment {
     CommentID: string;
-    Account: string;
-    Network: string;
+    AccountID: string;
+    MetaData?: MetaData | undefined;
     /** The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible */
     Source: string;
     /** The item where the reply is on. Can be an NFT, etc, but can also be a comment */
     SourceType: SourceType;
-    CreatedAt: Date | undefined;
-    UpdatedAt: Date | undefined;
     /** Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object */
     Content: string;
-    /** Deprecated: Counts are retrieved from the reference system */
-    Upvotes: number;
+    /** The root object ID (first non comment ID in the thread) */
+    Root: string;
+    /** The root comment type (first non comment type in the thread) */
+    RootType: SourceType;
+    /** The organization ID of the comment */
+    OrganizationID: string;
     Status: Status;
     Reason: Reason;
     Reporter: string;
     /** Requester of the deletion of this comment, required for ownership checks and process decoupling */
     DeletionAccount: string;
-    /** The root object ID (first non comment ID in the thread) */
-    Root: string;
-    /** The root comment type (first non comment type in the thread) */
-    RootType: SourceType;
-    /** Open list of tags (sort of twitter hashtags) */
-    Tags: string[];
 }
 /** Supports the return of a tree of comments */
 export interface Comments {
@@ -80,32 +79,6 @@ export interface CommentResult {
     Comments: Comment[];
     /** The ID of the next offset if there are more comments for the given select filter */
     Offset?: number | undefined;
-}
-export interface BaseRequest {
-    Network: string;
-    SourceType?: SourceType | undefined;
-    Source?: string | undefined;
-    Account?: string | undefined;
-    CommentID: string[];
-}
-/**
- * Get the comments for:
- * SourceType & Source
- * List of commentIDs
- * Account
- */
-export interface CommentRequest {
-    BaseRequest: BaseRequest | undefined;
-    AdminRequest: AdminRequest | undefined;
-    /** Pagination ID of the next comment as returned in the previous request */
-    Offset?: number | undefined;
-    /** The orderby instruction */
-    Order?: Order | undefined;
-}
-export interface AdminRequest {
-    /** The status filter */
-    Status?: Status | undefined;
-    Reporter?: string | undefined;
 }
 export interface CommentID {
     CommentID: string;
@@ -126,73 +99,91 @@ export declare const Comment: {
     toJSON(message: Comment): unknown;
     create<I extends {
         CommentID?: string | undefined;
-        Account?: string | undefined;
-        Network?: string | undefined;
+        AccountID?: string | undefined;
+        MetaData?: {
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } | undefined;
         Source?: string | undefined;
         SourceType?: SourceType | undefined;
-        CreatedAt?: Date | undefined;
-        UpdatedAt?: Date | undefined;
         Content?: string | undefined;
-        Upvotes?: number | undefined;
+        Root?: string | undefined;
+        RootType?: SourceType | undefined;
+        OrganizationID?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
         DeletionAccount?: string | undefined;
-        Root?: string | undefined;
-        RootType?: SourceType | undefined;
-        Tags?: string[] | undefined;
     } & {
         CommentID?: string | undefined;
-        Account?: string | undefined;
-        Network?: string | undefined;
+        AccountID?: string | undefined;
+        MetaData?: ({
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } & {
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } & { [K in Exclude<keyof I["MetaData"], keyof MetaData>]: never; }) | undefined;
         Source?: string | undefined;
         SourceType?: SourceType | undefined;
-        CreatedAt?: Date | undefined;
-        UpdatedAt?: Date | undefined;
         Content?: string | undefined;
-        Upvotes?: number | undefined;
+        Root?: string | undefined;
+        RootType?: SourceType | undefined;
+        OrganizationID?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
         DeletionAccount?: string | undefined;
-        Root?: string | undefined;
-        RootType?: SourceType | undefined;
-        Tags?: (string[] & string[] & { [K in Exclude<keyof I["Tags"], keyof string[]>]: never; }) | undefined;
     } & { [K_1 in Exclude<keyof I, keyof Comment>]: never; }>(base?: I | undefined): Comment;
     fromPartial<I_1 extends {
         CommentID?: string | undefined;
-        Account?: string | undefined;
-        Network?: string | undefined;
+        AccountID?: string | undefined;
+        MetaData?: {
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } | undefined;
         Source?: string | undefined;
         SourceType?: SourceType | undefined;
-        CreatedAt?: Date | undefined;
-        UpdatedAt?: Date | undefined;
         Content?: string | undefined;
-        Upvotes?: number | undefined;
+        Root?: string | undefined;
+        RootType?: SourceType | undefined;
+        OrganizationID?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
         DeletionAccount?: string | undefined;
-        Root?: string | undefined;
-        RootType?: SourceType | undefined;
-        Tags?: string[] | undefined;
     } & {
         CommentID?: string | undefined;
-        Account?: string | undefined;
-        Network?: string | undefined;
+        AccountID?: string | undefined;
+        MetaData?: ({
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } & {
+            Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+            UpdatedAt?: Date | undefined;
+            CreatedAt?: Date | undefined;
+            UpdatedByAccount?: string | undefined;
+        } & { [K_2 in Exclude<keyof I_1["MetaData"], keyof MetaData>]: never; }) | undefined;
         Source?: string | undefined;
         SourceType?: SourceType | undefined;
-        CreatedAt?: Date | undefined;
-        UpdatedAt?: Date | undefined;
         Content?: string | undefined;
-        Upvotes?: number | undefined;
+        Root?: string | undefined;
+        RootType?: SourceType | undefined;
+        OrganizationID?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
         DeletionAccount?: string | undefined;
-        Root?: string | undefined;
-        RootType?: SourceType | undefined;
-        Tags?: (string[] & string[] & { [K_2 in Exclude<keyof I_1["Tags"], keyof string[]>]: never; }) | undefined;
     } & { [K_3 in Exclude<keyof I_1, keyof Comment>]: never; }>(object: I_1): Comment;
 };
 export declare const Comments: {
@@ -204,21 +195,23 @@ export declare const Comments: {
         CommentResult?: {
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[] | undefined;
@@ -226,132 +219,151 @@ export declare const Comments: {
         CommentResult?: ({
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[] & ({
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         } & {
             Comments?: ({
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] & ({
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             } & {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: ({
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } & {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } & { [K in Exclude<keyof I["CommentResult"][number]["Comments"][number]["MetaData"], keyof MetaData>]: never; }) | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: (string[] & string[] & { [K in Exclude<keyof I["CommentResult"][number]["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
             } & { [K_1 in Exclude<keyof I["CommentResult"][number]["Comments"][number], keyof Comment>]: never; })[] & { [K_2 in Exclude<keyof I["CommentResult"][number]["Comments"], keyof {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[]>]: never; }) | undefined;
             Offset?: number | undefined;
         } & { [K_3 in Exclude<keyof I["CommentResult"][number], keyof CommentResult>]: never; })[] & { [K_4 in Exclude<keyof I["CommentResult"], keyof {
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[]>]: never; }) | undefined;
@@ -360,21 +372,23 @@ export declare const Comments: {
         CommentResult?: {
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[] | undefined;
@@ -382,132 +396,151 @@ export declare const Comments: {
         CommentResult?: ({
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[] & ({
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         } & {
             Comments?: ({
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] & ({
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             } & {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: ({
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } & {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } & { [K_6 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number]["MetaData"], keyof MetaData>]: never; }) | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: (string[] & string[] & { [K_6 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
             } & { [K_7 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number], keyof Comment>]: never; })[] & { [K_8 in Exclude<keyof I_1["CommentResult"][number]["Comments"], keyof {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[]>]: never; }) | undefined;
             Offset?: number | undefined;
         } & { [K_9 in Exclude<keyof I_1["CommentResult"][number], keyof CommentResult>]: never; })[] & { [K_10 in Exclude<keyof I_1["CommentResult"], keyof {
             Comments?: {
                 CommentID?: string | undefined;
-                Account?: string | undefined;
-                Network?: string | undefined;
+                AccountID?: string | undefined;
+                MetaData?: {
+                    Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                    UpdatedAt?: Date | undefined;
+                    CreatedAt?: Date | undefined;
+                    UpdatedByAccount?: string | undefined;
+                } | undefined;
                 Source?: string | undefined;
                 SourceType?: SourceType | undefined;
-                CreatedAt?: Date | undefined;
-                UpdatedAt?: Date | undefined;
                 Content?: string | undefined;
-                Upvotes?: number | undefined;
+                Root?: string | undefined;
+                RootType?: SourceType | undefined;
+                OrganizationID?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
                 DeletionAccount?: string | undefined;
-                Root?: string | undefined;
-                RootType?: SourceType | undefined;
-                Tags?: string[] | undefined;
             }[] | undefined;
             Offset?: number | undefined;
         }[]>]: never; }) | undefined;
@@ -521,321 +554,217 @@ export declare const CommentResult: {
     create<I extends {
         Comments?: {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[] | undefined;
         Offset?: number | undefined;
     } & {
         Comments?: ({
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[] & ({
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         } & {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: ({
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } & {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } & { [K in Exclude<keyof I["Comments"][number]["MetaData"], keyof MetaData>]: never; }) | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: (string[] & string[] & { [K in Exclude<keyof I["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
         } & { [K_1 in Exclude<keyof I["Comments"][number], keyof Comment>]: never; })[] & { [K_2 in Exclude<keyof I["Comments"], keyof {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[]>]: never; }) | undefined;
         Offset?: number | undefined;
     } & { [K_3 in Exclude<keyof I, keyof CommentResult>]: never; }>(base?: I | undefined): CommentResult;
     fromPartial<I_1 extends {
         Comments?: {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[] | undefined;
         Offset?: number | undefined;
     } & {
         Comments?: ({
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[] & ({
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         } & {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: ({
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } & {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } & { [K_4 in Exclude<keyof I_1["Comments"][number]["MetaData"], keyof MetaData>]: never; }) | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: (string[] & string[] & { [K_4 in Exclude<keyof I_1["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
         } & { [K_5 in Exclude<keyof I_1["Comments"][number], keyof Comment>]: never; })[] & { [K_6 in Exclude<keyof I_1["Comments"], keyof {
             CommentID?: string | undefined;
-            Account?: string | undefined;
-            Network?: string | undefined;
+            AccountID?: string | undefined;
+            MetaData?: {
+                Network?: import("./sologenic/com-fs-utils-lib/models/metadata/metadata").Network | undefined;
+                UpdatedAt?: Date | undefined;
+                CreatedAt?: Date | undefined;
+                UpdatedByAccount?: string | undefined;
+            } | undefined;
             Source?: string | undefined;
             SourceType?: SourceType | undefined;
-            CreatedAt?: Date | undefined;
-            UpdatedAt?: Date | undefined;
             Content?: string | undefined;
-            Upvotes?: number | undefined;
+            Root?: string | undefined;
+            RootType?: SourceType | undefined;
+            OrganizationID?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
             DeletionAccount?: string | undefined;
-            Root?: string | undefined;
-            RootType?: SourceType | undefined;
-            Tags?: string[] | undefined;
         }[]>]: never; }) | undefined;
         Offset?: number | undefined;
     } & { [K_7 in Exclude<keyof I_1, keyof CommentResult>]: never; }>(object: I_1): CommentResult;
-};
-export declare const BaseRequest: {
-    encode(message: BaseRequest, writer?: _m0.Writer): _m0.Writer;
-    decode(input: _m0.Reader | Uint8Array, length?: number): BaseRequest;
-    fromJSON(object: any): BaseRequest;
-    toJSON(message: BaseRequest): unknown;
-    create<I extends {
-        Network?: string | undefined;
-        SourceType?: SourceType | undefined;
-        Source?: string | undefined;
-        Account?: string | undefined;
-        CommentID?: string[] | undefined;
-    } & {
-        Network?: string | undefined;
-        SourceType?: SourceType | undefined;
-        Source?: string | undefined;
-        Account?: string | undefined;
-        CommentID?: (string[] & string[] & { [K in Exclude<keyof I["CommentID"], keyof string[]>]: never; }) | undefined;
-    } & { [K_1 in Exclude<keyof I, keyof BaseRequest>]: never; }>(base?: I | undefined): BaseRequest;
-    fromPartial<I_1 extends {
-        Network?: string | undefined;
-        SourceType?: SourceType | undefined;
-        Source?: string | undefined;
-        Account?: string | undefined;
-        CommentID?: string[] | undefined;
-    } & {
-        Network?: string | undefined;
-        SourceType?: SourceType | undefined;
-        Source?: string | undefined;
-        Account?: string | undefined;
-        CommentID?: (string[] & string[] & { [K_2 in Exclude<keyof I_1["CommentID"], keyof string[]>]: never; }) | undefined;
-    } & { [K_3 in Exclude<keyof I_1, keyof BaseRequest>]: never; }>(object: I_1): BaseRequest;
-};
-export declare const CommentRequest: {
-    encode(message: CommentRequest, writer?: _m0.Writer): _m0.Writer;
-    decode(input: _m0.Reader | Uint8Array, length?: number): CommentRequest;
-    fromJSON(object: any): CommentRequest;
-    toJSON(message: CommentRequest): unknown;
-    create<I extends {
-        BaseRequest?: {
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: string[] | undefined;
-        } | undefined;
-        AdminRequest?: {
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } | undefined;
-        Offset?: number | undefined;
-        Order?: Order | undefined;
-    } & {
-        BaseRequest?: ({
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: string[] | undefined;
-        } & {
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: (string[] & string[] & { [K in Exclude<keyof I["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
-        } & { [K_1 in Exclude<keyof I["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
-        AdminRequest?: ({
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } & {
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } & { [K_2 in Exclude<keyof I["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
-        Offset?: number | undefined;
-        Order?: Order | undefined;
-    } & { [K_3 in Exclude<keyof I, keyof CommentRequest>]: never; }>(base?: I | undefined): CommentRequest;
-    fromPartial<I_1 extends {
-        BaseRequest?: {
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: string[] | undefined;
-        } | undefined;
-        AdminRequest?: {
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } | undefined;
-        Offset?: number | undefined;
-        Order?: Order | undefined;
-    } & {
-        BaseRequest?: ({
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: string[] | undefined;
-        } & {
-            Network?: string | undefined;
-            SourceType?: SourceType | undefined;
-            Source?: string | undefined;
-            Account?: string | undefined;
-            CommentID?: (string[] & string[] & { [K_4 in Exclude<keyof I_1["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
-        } & { [K_5 in Exclude<keyof I_1["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
-        AdminRequest?: ({
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } & {
-            Status?: Status | undefined;
-            Reporter?: string | undefined;
-        } & { [K_6 in Exclude<keyof I_1["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
-        Offset?: number | undefined;
-        Order?: Order | undefined;
-    } & { [K_7 in Exclude<keyof I_1, keyof CommentRequest>]: never; }>(object: I_1): CommentRequest;
-};
-export declare const AdminRequest: {
-    encode(message: AdminRequest, writer?: _m0.Writer): _m0.Writer;
-    decode(input: _m0.Reader | Uint8Array, length?: number): AdminRequest;
-    fromJSON(object: any): AdminRequest;
-    toJSON(message: AdminRequest): unknown;
-    create<I extends {
-        Status?: Status | undefined;
-        Reporter?: string | undefined;
-    } & {
-        Status?: Status | undefined;
-        Reporter?: string | undefined;
-    } & { [K in Exclude<keyof I, keyof AdminRequest>]: never; }>(base?: I | undefined): AdminRequest;
-    fromPartial<I_1 extends {
-        Status?: Status | undefined;
-        Reporter?: string | undefined;
-    } & {
-        Status?: Status | undefined;
-        Reporter?: string | undefined;
-    } & { [K_1 in Exclude<keyof I_1, keyof AdminRequest>]: never; }>(object: I_1): AdminRequest;
 };
 export declare const CommentID: {
     encode(message: CommentID, writer?: _m0.Writer): _m0.Writer;
