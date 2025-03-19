@@ -89,5 +89,5 @@ message BaseRequest {
     optional string Source = 3;
     optional string AccountID = 4;
     repeated string CommentID = 5;
-    string OrganizationID = 6;
+    optional string OrganizationID = 6;
 }

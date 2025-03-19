@@ -99,7 +99,7 @@ export interface BaseRequest {
     Source?: string | undefined;
     AccountID?: string | undefined;
     CommentID: string[];
-    OrganizationID: string;
+    OrganizationID?: string | undefined;
 }
 export declare const Comment: {
     encode(message: Comment, writer?: _m0.Writer): _m0.Writer;
