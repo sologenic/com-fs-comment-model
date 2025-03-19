@@ -101,6 +101,19 @@ export interface BaseRequest {
     CommentID: string[];
     OrganizationID?: string | undefined;
 }
+export interface CommentRequest {
+    BaseRequest: BaseRequest | undefined;
+    AdminRequest?: AdminRequest | undefined;
+    /** Pagination ID of the next comment as returned in the previous request */
+    Offset?: number | undefined;
+    /** The orderby instruction */
+    Order?: Order | undefined;
+}
+export interface AdminRequest {
+    /** The status filter */
+    Status?: Status | undefined;
+    Reporter?: string | undefined;
+}
 export declare const Comment: {
     encode(message: Comment, writer?: _m0.Writer): _m0.Writer;
     decode(input: _m0.Reader | Uint8Array, length?: number): Comment;
@@ -900,6 +913,114 @@ export declare const BaseRequest: {
         CommentID?: (string[] & string[] & { [K_2 in Exclude<keyof I_1["CommentID"], keyof string[]>]: never; }) | undefined;
         OrganizationID?: string | undefined;
     } & { [K_3 in Exclude<keyof I_1, keyof BaseRequest>]: never; }>(object: I_1): BaseRequest;
+};
+export declare const CommentRequest: {
+    encode(message: CommentRequest, writer?: _m0.Writer): _m0.Writer;
+    decode(input: _m0.Reader | Uint8Array, length?: number): CommentRequest;
+    fromJSON(object: any): CommentRequest;
+    toJSON(message: CommentRequest): unknown;
+    create<I extends {
+        BaseRequest?: {
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: string[] | undefined;
+            OrganizationID?: string | undefined;
+        } | undefined;
+        AdminRequest?: {
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } | undefined;
+        Offset?: number | undefined;
+        Order?: Order | undefined;
+    } & {
+        BaseRequest?: ({
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: string[] | undefined;
+            OrganizationID?: string | undefined;
+        } & {
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: (string[] & string[] & { [K in Exclude<keyof I["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
+            OrganizationID?: string | undefined;
+        } & { [K_1 in Exclude<keyof I["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
+        AdminRequest?: ({
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } & {
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } & { [K_2 in Exclude<keyof I["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
+        Offset?: number | undefined;
+        Order?: Order | undefined;
+    } & { [K_3 in Exclude<keyof I, keyof CommentRequest>]: never; }>(base?: I | undefined): CommentRequest;
+    fromPartial<I_1 extends {
+        BaseRequest?: {
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: string[] | undefined;
+            OrganizationID?: string | undefined;
+        } | undefined;
+        AdminRequest?: {
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } | undefined;
+        Offset?: number | undefined;
+        Order?: Order | undefined;
+    } & {
+        BaseRequest?: ({
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: string[] | undefined;
+            OrganizationID?: string | undefined;
+        } & {
+            Network?: Network | undefined;
+            SourceType?: SourceType | undefined;
+            Source?: string | undefined;
+            AccountID?: string | undefined;
+            CommentID?: (string[] & string[] & { [K_4 in Exclude<keyof I_1["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
+            OrganizationID?: string | undefined;
+        } & { [K_5 in Exclude<keyof I_1["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
+        AdminRequest?: ({
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } & {
+            Status?: Status | undefined;
+            Reporter?: string | undefined;
+        } & { [K_6 in Exclude<keyof I_1["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
+        Offset?: number | undefined;
+        Order?: Order | undefined;
+    } & { [K_7 in Exclude<keyof I_1, keyof CommentRequest>]: never; }>(object: I_1): CommentRequest;
+};
+export declare const AdminRequest: {
+    encode(message: AdminRequest, writer?: _m0.Writer): _m0.Writer;
+    decode(input: _m0.Reader | Uint8Array, length?: number): AdminRequest;
+    fromJSON(object: any): AdminRequest;
+    toJSON(message: AdminRequest): unknown;
+    create<I extends {
+        Status?: Status | undefined;
+        Reporter?: string | undefined;
+    } & {
+        Status?: Status | undefined;
+        Reporter?: string | undefined;
+    } & { [K in Exclude<keyof I, keyof AdminRequest>]: never; }>(base?: I | undefined): AdminRequest;
+    fromPartial<I_1 extends {
+        Status?: Status | undefined;
+        Reporter?: string | undefined;
+    } & {
+        Status?: Status | undefined;
+        Reporter?: string | undefined;
+    } & { [K_1 in Exclude<keyof I_1, keyof AdminRequest>]: never; }>(object: I_1): AdminRequest;
 };
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 export type DeepPartial<T> = T extends Builtin ? T : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>> : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>> : T extends {} ? {

@@ -294,6 +294,25 @@ export interface BaseRequest {
   OrganizationID?: string | undefined;
 }
 
+export interface CommentRequest {
+  BaseRequest: BaseRequest | undefined;
+  AdminRequest?:
+    | AdminRequest
+    | undefined;
+  /** Pagination ID of the next comment as returned in the previous request */
+  Offset?:
+    | number
+    | undefined;
+  /** The orderby instruction */
+  Order?: Order | undefined;
+}
+
+export interface AdminRequest {
+  /** The status filter */
+  Status?: Status | undefined;
+  Reporter?: string | undefined;
+}
+
 function createBaseComment(): Comment {
   return {
     CommentID: "",
@@ -1043,6 +1062,188 @@ export const BaseRequest = {
     message.AccountID = object.AccountID ?? undefined;
     message.CommentID = object.CommentID?.map((e) => e) || [];
     message.OrganizationID = object.OrganizationID ?? undefined;
+    return message;
+  },
+};
+
+function createBaseCommentRequest(): CommentRequest {
+  return { BaseRequest: undefined, AdminRequest: undefined, Offset: undefined, Order: undefined };
+}
+
+export const CommentRequest = {
+  encode(message: CommentRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.BaseRequest !== undefined) {
+      BaseRequest.encode(message.BaseRequest, writer.uint32(10).fork()).ldelim();
+    }
+    if (message.AdminRequest !== undefined) {
+      AdminRequest.encode(message.AdminRequest, writer.uint32(18).fork()).ldelim();
+    }
+    if (message.Offset !== undefined) {
+      writer.uint32(24).int32(message.Offset);
+    }
+    if (message.Order !== undefined) {
+      writer.uint32(32).int32(message.Order);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): CommentRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCommentRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.BaseRequest = BaseRequest.decode(reader, reader.uint32());
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.AdminRequest = AdminRequest.decode(reader, reader.uint32());
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.Offset = reader.int32();
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.Order = reader.int32() as any;
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): CommentRequest {
+    return {
+      BaseRequest: isSet(object.BaseRequest) ? BaseRequest.fromJSON(object.BaseRequest) : undefined,
+      AdminRequest: isSet(object.AdminRequest) ? AdminRequest.fromJSON(object.AdminRequest) : undefined,
+      Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
+      Order: isSet(object.Order) ? orderFromJSON(object.Order) : undefined,
+    };
+  },
+
+  toJSON(message: CommentRequest): unknown {
+    const obj: any = {};
+    if (message.BaseRequest !== undefined) {
+      obj.BaseRequest = BaseRequest.toJSON(message.BaseRequest);
+    }
+    if (message.AdminRequest !== undefined) {
+      obj.AdminRequest = AdminRequest.toJSON(message.AdminRequest);
+    }
+    if (message.Offset !== undefined) {
+      obj.Offset = Math.round(message.Offset);
+    }
+    if (message.Order !== undefined) {
+      obj.Order = orderToJSON(message.Order);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<CommentRequest>, I>>(base?: I): CommentRequest {
+    return CommentRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<CommentRequest>, I>>(object: I): CommentRequest {
+    const message = createBaseCommentRequest();
+    message.BaseRequest = (object.BaseRequest !== undefined && object.BaseRequest !== null)
+      ? BaseRequest.fromPartial(object.BaseRequest)
+      : undefined;
+    message.AdminRequest = (object.AdminRequest !== undefined && object.AdminRequest !== null)
+      ? AdminRequest.fromPartial(object.AdminRequest)
+      : undefined;
+    message.Offset = object.Offset ?? undefined;
+    message.Order = object.Order ?? undefined;
+    return message;
+  },
+};
+
+function createBaseAdminRequest(): AdminRequest {
+  return { Status: undefined, Reporter: undefined };
+}
+
+export const AdminRequest = {
+  encode(message: AdminRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.Status !== undefined) {
+      writer.uint32(8).int32(message.Status);
+    }
+    if (message.Reporter !== undefined) {
+      writer.uint32(18).string(message.Reporter);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): AdminRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAdminRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 8) {
+            break;
+          }
+
+          message.Status = reader.int32() as any;
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.Reporter = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AdminRequest {
+    return {
+      Status: isSet(object.Status) ? statusFromJSON(object.Status) : undefined,
+      Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : undefined,
+    };
+  },
+
+  toJSON(message: AdminRequest): unknown {
+    const obj: any = {};
+    if (message.Status !== undefined) {
+      obj.Status = statusToJSON(message.Status);
+    }
+    if (message.Reporter !== undefined) {
+      obj.Reporter = message.Reporter;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AdminRequest>, I>>(base?: I): AdminRequest {
+    return AdminRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AdminRequest>, I>>(object: I): AdminRequest {
+    const message = createBaseAdminRequest();
+    message.Status = object.Status ?? undefined;
+    message.Reporter = object.Reporter ?? undefined;
     return message;
   },
 };

@@ -8,20 +8,8 @@ import "comment.proto";
 option go_package = "github.com/sologenic/com-fs-comment-model;comment";
 
 service UserCommentService {
-    rpc Get(UserCommentRequest) returns (Comments) {}
+    rpc Get(CommentRequest) returns (Comments) {}
     rpc Count(BaseRequest) returns (Counts) {} 
     rpc Upsert(Comment) returns (google.protobuf.Empty) {}
     rpc Delete(BaseRequest) returns (google.protobuf.Empty) {}
-}
-
-/*
-Get the comments for:
-    - SourceType & Source
-    - List of commentIDs
-    - AccountID
-*/
-message UserCommentRequest {
-    BaseRequest BaseRequest = 1;
-    optional int32 Offset = 2; // Pagination ID of the next comment as returned in the previous request
-    optional Order Order = 3; // The orderby instruction
 }

@@ -5,100 +5,16 @@
 // source: comment-grpc.proto
 /* eslint-disable */
 import { makeGenericClientConstructor, } from "@grpc/grpc-js";
-import _m0 from "protobufjs/minimal";
-import { BaseRequest, Comment, Comments, Counts, orderFromJSON, orderToJSON } from "./comment";
+import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 export const protobufPackage = "comment";
-function createBaseUserCommentRequest() {
-    return { BaseRequest: undefined, Offset: undefined, Order: undefined };
-}
-export const UserCommentRequest = {
-    encode(message, writer = _m0.Writer.create()) {
-        if (message.BaseRequest !== undefined) {
-            BaseRequest.encode(message.BaseRequest, writer.uint32(10).fork()).ldelim();
-        }
-        if (message.Offset !== undefined) {
-            writer.uint32(16).int32(message.Offset);
-        }
-        if (message.Order !== undefined) {
-            writer.uint32(24).int32(message.Order);
-        }
-        return writer;
-    },
-    decode(input, length) {
-        const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
-        let end = length === undefined ? reader.len : reader.pos + length;
-        const message = createBaseUserCommentRequest();
-        while (reader.pos < end) {
-            const tag = reader.uint32();
-            switch (tag >>> 3) {
-                case 1:
-                    if (tag !== 10) {
-                        break;
-                    }
-                    message.BaseRequest = BaseRequest.decode(reader, reader.uint32());
-                    continue;
-                case 2:
-                    if (tag !== 16) {
-                        break;
-                    }
-                    message.Offset = reader.int32();
-                    continue;
-                case 3:
-                    if (tag !== 24) {
-                        break;
-                    }
-                    message.Order = reader.int32();
-                    continue;
-            }
-            if ((tag & 7) === 4 || tag === 0) {
-                break;
-            }
-            reader.skipType(tag & 7);
-        }
-        return message;
-    },
-    fromJSON(object) {
-        return {
-            BaseRequest: isSet(object.BaseRequest) ? BaseRequest.fromJSON(object.BaseRequest) : undefined,
-            Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
-            Order: isSet(object.Order) ? orderFromJSON(object.Order) : undefined,
-        };
-    },
-    toJSON(message) {
-        const obj = {};
-        if (message.BaseRequest !== undefined) {
-            obj.BaseRequest = BaseRequest.toJSON(message.BaseRequest);
-        }
-        if (message.Offset !== undefined) {
-            obj.Offset = Math.round(message.Offset);
-        }
-        if (message.Order !== undefined) {
-            obj.Order = orderToJSON(message.Order);
-        }
-        return obj;
-    },
-    create(base) {
-        return UserCommentRequest.fromPartial(base !== null && base !== void 0 ? base : {});
-    },
-    fromPartial(object) {
-        var _a, _b;
-        const message = createBaseUserCommentRequest();
-        message.BaseRequest = (object.BaseRequest !== undefined && object.BaseRequest !== null)
-            ? BaseRequest.fromPartial(object.BaseRequest)
-            : undefined;
-        message.Offset = (_a = object.Offset) !== null && _a !== void 0 ? _a : undefined;
-        message.Order = (_b = object.Order) !== null && _b !== void 0 ? _b : undefined;
-        return message;
-    },
-};
 export const UserCommentServiceService = {
     get: {
         path: "/comment.UserCommentService/Get",
         requestStream: false,
         responseStream: false,
-        requestSerialize: (value) => Buffer.from(UserCommentRequest.encode(value).finish()),
-        requestDeserialize: (value) => UserCommentRequest.decode(value),
+        requestSerialize: (value) => Buffer.from(CommentRequest.encode(value).finish()),
+        requestDeserialize: (value) => CommentRequest.decode(value),
         responseSerialize: (value) => Buffer.from(Comments.encode(value).finish()),
         responseDeserialize: (value) => Comments.decode(value),
     },
@@ -131,6 +47,3 @@ export const UserCommentServiceService = {
     },
 };
 export const UserCommentServiceClient = makeGenericClientConstructor(UserCommentServiceService, "comment.UserCommentService");
-function isSet(value) {
-    return value !== null && value !== undefined;
-}

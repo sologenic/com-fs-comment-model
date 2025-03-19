@@ -17,120 +17,10 @@ import {
   type ServiceError,
   type UntypedServiceImplementation,
 } from "@grpc/grpc-js";
-import _m0 from "protobufjs/minimal";
-import { BaseRequest, Comment, Comments, Counts, Order, orderFromJSON, orderToJSON } from "./comment";
+import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 
 export const protobufPackage = "comment";
-
-/**
- * Get the comments for:
- * - SourceType & Source
- * - List of commentIDs
- * - AccountID
- */
-export interface UserCommentRequest {
-  BaseRequest:
-    | BaseRequest
-    | undefined;
-  /** Pagination ID of the next comment as returned in the previous request */
-  Offset?:
-    | number
-    | undefined;
-  /** The orderby instruction */
-  Order?: Order | undefined;
-}
-
-function createBaseUserCommentRequest(): UserCommentRequest {
-  return { BaseRequest: undefined, Offset: undefined, Order: undefined };
-}
-
-export const UserCommentRequest = {
-  encode(message: UserCommentRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
-    if (message.BaseRequest !== undefined) {
-      BaseRequest.encode(message.BaseRequest, writer.uint32(10).fork()).ldelim();
-    }
-    if (message.Offset !== undefined) {
-      writer.uint32(16).int32(message.Offset);
-    }
-    if (message.Order !== undefined) {
-      writer.uint32(24).int32(message.Order);
-    }
-    return writer;
-  },
-
-  decode(input: _m0.Reader | Uint8Array, length?: number): UserCommentRequest {
-    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
-    let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseUserCommentRequest();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1:
-          if (tag !== 10) {
-            break;
-          }
-
-          message.BaseRequest = BaseRequest.decode(reader, reader.uint32());
-          continue;
-        case 2:
-          if (tag !== 16) {
-            break;
-          }
-
-          message.Offset = reader.int32();
-          continue;
-        case 3:
-          if (tag !== 24) {
-            break;
-          }
-
-          message.Order = reader.int32() as any;
-          continue;
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skipType(tag & 7);
-    }
-    return message;
-  },
-
-  fromJSON(object: any): UserCommentRequest {
-    return {
-      BaseRequest: isSet(object.BaseRequest) ? BaseRequest.fromJSON(object.BaseRequest) : undefined,
-      Offset: isSet(object.Offset) ? globalThis.Number(object.Offset) : undefined,
-      Order: isSet(object.Order) ? orderFromJSON(object.Order) : undefined,
-    };
-  },
-
-  toJSON(message: UserCommentRequest): unknown {
-    const obj: any = {};
-    if (message.BaseRequest !== undefined) {
-      obj.BaseRequest = BaseRequest.toJSON(message.BaseRequest);
-    }
-    if (message.Offset !== undefined) {
-      obj.Offset = Math.round(message.Offset);
-    }
-    if (message.Order !== undefined) {
-      obj.Order = orderToJSON(message.Order);
-    }
-    return obj;
-  },
-
-  create<I extends Exact<DeepPartial<UserCommentRequest>, I>>(base?: I): UserCommentRequest {
-    return UserCommentRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<UserCommentRequest>, I>>(object: I): UserCommentRequest {
-    const message = createBaseUserCommentRequest();
-    message.BaseRequest = (object.BaseRequest !== undefined && object.BaseRequest !== null)
-      ? BaseRequest.fromPartial(object.BaseRequest)
-      : undefined;
-    message.Offset = object.Offset ?? undefined;
-    message.Order = object.Order ?? undefined;
-    return message;
-  },
-};
 
 export type UserCommentServiceService = typeof UserCommentServiceService;
 export const UserCommentServiceService = {
@@ -138,8 +28,8 @@ export const UserCommentServiceService = {
     path: "/comment.UserCommentService/Get",
     requestStream: false,
     responseStream: false,
-    requestSerialize: (value: UserCommentRequest) => Buffer.from(UserCommentRequest.encode(value).finish()),
-    requestDeserialize: (value: Buffer) => UserCommentRequest.decode(value),
+    requestSerialize: (value: CommentRequest) => Buffer.from(CommentRequest.encode(value).finish()),
+    requestDeserialize: (value: Buffer) => CommentRequest.decode(value),
     responseSerialize: (value: Comments) => Buffer.from(Comments.encode(value).finish()),
     responseDeserialize: (value: Buffer) => Comments.decode(value),
   },
@@ -173,21 +63,21 @@ export const UserCommentServiceService = {
 } as const;
 
 export interface UserCommentServiceServer extends UntypedServiceImplementation {
-  get: handleUnaryCall<UserCommentRequest, Comments>;
+  get: handleUnaryCall<CommentRequest, Comments>;
   count: handleUnaryCall<BaseRequest, Counts>;
   upsert: handleUnaryCall<Comment, Empty>;
   delete: handleUnaryCall<BaseRequest, Empty>;
 }
 
 export interface UserCommentServiceClient extends Client {
-  get(request: UserCommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
+  get(request: CommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
   get(
-    request: UserCommentRequest,
+    request: CommentRequest,
     metadata: Metadata,
     callback: (error: ServiceError | null, response: Comments) => void,
   ): ClientUnaryCall;
   get(
-    request: UserCommentRequest,
+    request: CommentRequest,
     metadata: Metadata,
     options: Partial<CallOptions>,
     callback: (error: ServiceError | null, response: Comments) => void,
@@ -238,19 +128,3 @@ export const UserCommentServiceClient = makeGenericClientConstructor(
   service: typeof UserCommentServiceService;
   serviceName: string;
 };
-
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
-
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
-
-type KeysOfUnion<T> = T extends T ? keyof T : never;
-export type Exact<P, I extends P> = P extends Builtin ? P
-  : P & { [K in keyof P]: Exact<P[K], I[K]> } & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
-
-function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
-}

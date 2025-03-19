@@ -19,7 +19,7 @@ const _ = grpc.SupportPackageIsVersion7
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type UserCommentServiceClient interface {
-	Get(ctx context.Context, in *UserCommentRequest, opts ...grpc.CallOption) (*Comments, error)
+	Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error)
 	Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error)
 	Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -33,7 +33,7 @@ func NewUserCommentServiceClient(cc grpc.ClientConnInterface) UserCommentService
 	return &userCommentServiceClient{cc}
 }
 
-func (c *userCommentServiceClient) Get(ctx context.Context, in *UserCommentRequest, opts ...grpc.CallOption) (*Comments, error) {
+func (c *userCommentServiceClient) Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error) {
 	out := new(Comments)
 	err := c.cc.Invoke(ctx, "/comment.UserCommentService/Get", in, out, opts...)
 	if err != nil {
@@ -73,7 +73,7 @@ func (c *userCommentServiceClient) Delete(ctx context.Context, in *BaseRequest, 
 // All implementations should embed UnimplementedUserCommentServiceServer
 // for forward compatibility
 type UserCommentServiceServer interface {
-	Get(context.Context, *UserCommentRequest) (*Comments, error)
+	Get(context.Context, *CommentRequest) (*Comments, error)
 	Count(context.Context, *BaseRequest) (*Counts, error)
 	Upsert(context.Context, *Comment) (*emptypb.Empty, error)
 	Delete(context.Context, *BaseRequest) (*emptypb.Empty, error)
@@ -83,7 +83,7 @@ type UserCommentServiceServer interface {
 type UnimplementedUserCommentServiceServer struct {
 }
 
-func (UnimplementedUserCommentServiceServer) Get(context.Context, *UserCommentRequest) (*Comments, error) {
+func (UnimplementedUserCommentServiceServer) Get(context.Context, *CommentRequest) (*Comments, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedUserCommentServiceServer) Count(context.Context, *BaseRequest) (*Counts, error) {
@@ -108,7 +108,7 @@ func RegisterUserCommentServiceServer(s grpc.ServiceRegistrar, srv UserCommentSe
 }
 
 func _UserCommentService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UserCommentRequest)
+	in := new(CommentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -120,7 +120,7 @@ func _UserCommentService_Get_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: "/comment.UserCommentService/Get",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserCommentServiceServer).Get(ctx, req.(*UserCommentRequest))
+		return srv.(UserCommentServiceServer).Get(ctx, req.(*CommentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

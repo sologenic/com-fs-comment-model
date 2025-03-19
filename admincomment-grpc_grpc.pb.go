@@ -20,7 +20,7 @@ const _ = grpc.SupportPackageIsVersion7
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AdminCommentServiceClient interface {
 	// No source type limitation for admin
-	Get(ctx context.Context, in *AdminCommentRequest, opts ...grpc.CallOption) (*Comments, error)
+	Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error)
 	Count(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*Counts, error)
 	Upsert(ctx context.Context, in *Comment, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Delete(ctx context.Context, in *BaseRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -34,7 +34,7 @@ func NewAdminCommentServiceClient(cc grpc.ClientConnInterface) AdminCommentServi
 	return &adminCommentServiceClient{cc}
 }
 
-func (c *adminCommentServiceClient) Get(ctx context.Context, in *AdminCommentRequest, opts ...grpc.CallOption) (*Comments, error) {
+func (c *adminCommentServiceClient) Get(ctx context.Context, in *CommentRequest, opts ...grpc.CallOption) (*Comments, error) {
 	out := new(Comments)
 	err := c.cc.Invoke(ctx, "/comment.AdminCommentService/Get", in, out, opts...)
 	if err != nil {
@@ -75,7 +75,7 @@ func (c *adminCommentServiceClient) Delete(ctx context.Context, in *BaseRequest,
 // for forward compatibility
 type AdminCommentServiceServer interface {
 	// No source type limitation for admin
-	Get(context.Context, *AdminCommentRequest) (*Comments, error)
+	Get(context.Context, *CommentRequest) (*Comments, error)
 	Count(context.Context, *BaseRequest) (*Counts, error)
 	Upsert(context.Context, *Comment) (*emptypb.Empty, error)
 	Delete(context.Context, *BaseRequest) (*emptypb.Empty, error)
@@ -85,7 +85,7 @@ type AdminCommentServiceServer interface {
 type UnimplementedAdminCommentServiceServer struct {
 }
 
-func (UnimplementedAdminCommentServiceServer) Get(context.Context, *AdminCommentRequest) (*Comments, error) {
+func (UnimplementedAdminCommentServiceServer) Get(context.Context, *CommentRequest) (*Comments, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedAdminCommentServiceServer) Count(context.Context, *BaseRequest) (*Counts, error) {
@@ -110,7 +110,7 @@ func RegisterAdminCommentServiceServer(s grpc.ServiceRegistrar, srv AdminComment
 }
 
 func _AdminCommentService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AdminCommentRequest)
+	in := new(CommentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -122,7 +122,7 @@ func _AdminCommentService_Get_Handler(srv interface{}, ctx context.Context, dec 
 		FullMethod: "/comment.AdminCommentService/Get",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AdminCommentServiceServer).Get(ctx, req.(*AdminCommentRequest))
+		return srv.(AdminCommentServiceServer).Get(ctx, req.(*CommentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

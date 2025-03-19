@@ -91,3 +91,15 @@ message BaseRequest {
     repeated string CommentID = 5;
     optional string OrganizationID = 6;
 }
+
+message CommentRequest {
+    BaseRequest BaseRequest = 1;
+    optional AdminRequest AdminRequest = 2;
+    optional int32 Offset = 3; // Pagination ID of the next comment as returned in the previous request
+    optional Order Order = 4; // The orderby instruction
+}
+
+message AdminRequest {
+    optional Status Status = 1; // The status filter
+    optional string Reporter = 2;
+}
