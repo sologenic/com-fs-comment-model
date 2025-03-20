@@ -225,6 +225,7 @@ function createBaseComment() {
         Root: "",
         RootType: 0,
         OrganizationID: "",
+        Tags: [],
         Status: 0,
         Reason: 0,
         Reporter: "",
@@ -259,6 +260,9 @@ export const Comment = {
         }
         if (message.OrganizationID !== "") {
             writer.uint32(74).string(message.OrganizationID);
+        }
+        for (const v of message.Tags) {
+            writer.uint32(82).string(v);
         }
         if (message.Status !== 0) {
             writer.uint32(400).int32(message.Status);
@@ -335,6 +339,12 @@ export const Comment = {
                     }
                     message.OrganizationID = reader.string();
                     continue;
+                case 10:
+                    if (tag !== 82) {
+                        break;
+                    }
+                    message.Tags.push(reader.string());
+                    continue;
                 case 50:
                     if (tag !== 400) {
                         break;
@@ -378,6 +388,7 @@ export const Comment = {
             Root: isSet(object.Root) ? globalThis.String(object.Root) : "",
             RootType: isSet(object.RootType) ? sourceTypeFromJSON(object.RootType) : 0,
             OrganizationID: isSet(object.OrganizationID) ? globalThis.String(object.OrganizationID) : "",
+            Tags: globalThis.Array.isArray(object === null || object === void 0 ? void 0 : object.Tags) ? object.Tags.map((e) => globalThis.String(e)) : [],
             Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
             Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
             Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
@@ -385,6 +396,7 @@ export const Comment = {
         };
     },
     toJSON(message) {
+        var _a;
         const obj = {};
         if (message.CommentID !== "") {
             obj.CommentID = message.CommentID;
@@ -413,6 +425,9 @@ export const Comment = {
         if (message.OrganizationID !== "") {
             obj.OrganizationID = message.OrganizationID;
         }
+        if ((_a = message.Tags) === null || _a === void 0 ? void 0 : _a.length) {
+            obj.Tags = message.Tags;
+        }
         if (message.Status !== 0) {
             obj.Status = statusToJSON(message.Status);
         }
@@ -431,7 +446,7 @@ export const Comment = {
         return Comment.fromPartial(base !== null && base !== void 0 ? base : {});
     },
     fromPartial(object) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         const message = createBaseComment();
         message.CommentID = (_a = object.CommentID) !== null && _a !== void 0 ? _a : "";
         message.AccountID = (_b = object.AccountID) !== null && _b !== void 0 ? _b : "";
@@ -444,10 +459,11 @@ export const Comment = {
         message.Root = (_f = object.Root) !== null && _f !== void 0 ? _f : "";
         message.RootType = (_g = object.RootType) !== null && _g !== void 0 ? _g : 0;
         message.OrganizationID = (_h = object.OrganizationID) !== null && _h !== void 0 ? _h : "";
-        message.Status = (_j = object.Status) !== null && _j !== void 0 ? _j : 0;
-        message.Reason = (_k = object.Reason) !== null && _k !== void 0 ? _k : 0;
-        message.Reporter = (_l = object.Reporter) !== null && _l !== void 0 ? _l : "";
-        message.DeletionAccount = (_m = object.DeletionAccount) !== null && _m !== void 0 ? _m : "";
+        message.Tags = ((_j = object.Tags) === null || _j === void 0 ? void 0 : _j.map((e) => e)) || [];
+        message.Status = (_k = object.Status) !== null && _k !== void 0 ? _k : 0;
+        message.Reason = (_l = object.Reason) !== null && _l !== void 0 ? _l : 0;
+        message.Reporter = (_m = object.Reporter) !== null && _m !== void 0 ? _m : "";
+        message.DeletionAccount = (_o = object.DeletionAccount) !== null && _o !== void 0 ? _o : "";
         return message;
     },
 };

@@ -248,6 +248,8 @@ export interface Comment {
   RootType: SourceType;
   /** The organization ID of the comment */
   OrganizationID: string;
+  /** Open list of tags (e.g., support ticket categories, etc.) */
+  Tags: string[];
   Status: Status;
   Reason: Reason;
   Reporter: string;
@@ -324,6 +326,7 @@ function createBaseComment(): Comment {
     Root: "",
     RootType: 0,
     OrganizationID: "",
+    Tags: [],
     Status: 0,
     Reason: 0,
     Reporter: "",
@@ -359,6 +362,9 @@ export const Comment = {
     }
     if (message.OrganizationID !== "") {
       writer.uint32(74).string(message.OrganizationID);
+    }
+    for (const v of message.Tags) {
+      writer.uint32(82).string(v!);
     }
     if (message.Status !== 0) {
       writer.uint32(400).int32(message.Status);
@@ -445,6 +451,13 @@ export const Comment = {
 
           message.OrganizationID = reader.string();
           continue;
+        case 10:
+          if (tag !== 82) {
+            break;
+          }
+
+          message.Tags.push(reader.string());
+          continue;
         case 50:
           if (tag !== 400) {
             break;
@@ -493,6 +506,7 @@ export const Comment = {
       Root: isSet(object.Root) ? globalThis.String(object.Root) : "",
       RootType: isSet(object.RootType) ? sourceTypeFromJSON(object.RootType) : 0,
       OrganizationID: isSet(object.OrganizationID) ? globalThis.String(object.OrganizationID) : "",
+      Tags: globalThis.Array.isArray(object?.Tags) ? object.Tags.map((e: any) => globalThis.String(e)) : [],
       Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
       Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
       Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
@@ -529,6 +543,9 @@ export const Comment = {
     if (message.OrganizationID !== "") {
       obj.OrganizationID = message.OrganizationID;
     }
+    if (message.Tags?.length) {
+      obj.Tags = message.Tags;
+    }
     if (message.Status !== 0) {
       obj.Status = statusToJSON(message.Status);
     }
@@ -560,6 +577,7 @@ export const Comment = {
     message.Root = object.Root ?? "";
     message.RootType = object.RootType ?? 0;
     message.OrganizationID = object.OrganizationID ?? "";
+    message.Tags = object.Tags?.map((e) => e) || [];
     message.Status = object.Status ?? 0;
     message.Reason = object.Reason ?? 0;
     message.Reporter = object.Reporter ?? "";

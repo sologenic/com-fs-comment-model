@@ -16,6 +16,7 @@ message Comment {
     string Root = 7; // The root object ID (first non comment ID in the thread)
     SourceType RootType = 8; // The root comment type (first non comment type in the thread)
     string OrganizationID = 9; // The organization ID of the comment
+    repeated string Tags = 10; // Open list of tags (e.g., support ticket categories, etc.)
 
     Status Status = 50;
     Reason Reason = 51;
