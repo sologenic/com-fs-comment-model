@@ -56,44 +56,48 @@ export function orderToJSON(object: Order): string {
 }
 
 export enum Status {
-  NORMAL = 0,
-  REVIEWED = 1,
-  REVIEW_REQUESTED = 2,
-  ADMIN_DELETED = 3,
-  ADMIN_DELETED_CASCADE = 4,
+  NOT_USED_STATUS = 0,
+  NORMAL = 1,
+  REVIEWED = 2,
+  REVIEW_REQUESTED = 3,
+  ADMIN_DELETED = 4,
+  ADMIN_DELETED_CASCADE = 5,
   /** DELETED - Deleted by user or moderator */
-  DELETED = 5,
+  DELETED = 6,
   /** DELETED_CASCADE - Deleted by moderator and all children are deleted as well */
-  DELETED_CASCADE = 6,
+  DELETED_CASCADE = 7,
   /** READ - Read by admin */
-  READ = 7,
+  READ = 8,
   UNRECOGNIZED = -1,
 }
 
 export function statusFromJSON(object: any): Status {
   switch (object) {
     case 0:
+    case "NOT_USED_STATUS":
+      return Status.NOT_USED_STATUS;
+    case 1:
     case "NORMAL":
       return Status.NORMAL;
-    case 1:
+    case 2:
     case "REVIEWED":
       return Status.REVIEWED;
-    case 2:
+    case 3:
     case "REVIEW_REQUESTED":
       return Status.REVIEW_REQUESTED;
-    case 3:
+    case 4:
     case "ADMIN_DELETED":
       return Status.ADMIN_DELETED;
-    case 4:
+    case 5:
     case "ADMIN_DELETED_CASCADE":
       return Status.ADMIN_DELETED_CASCADE;
-    case 5:
+    case 6:
     case "DELETED":
       return Status.DELETED;
-    case 6:
+    case 7:
     case "DELETED_CASCADE":
       return Status.DELETED_CASCADE;
-    case 7:
+    case 8:
     case "READ":
       return Status.READ;
     case -1:
@@ -105,6 +109,8 @@ export function statusFromJSON(object: any): Status {
 
 export function statusToJSON(object: Status): string {
   switch (object) {
+    case Status.NOT_USED_STATUS:
+      return "NOT_USED_STATUS";
     case Status.NORMAL:
       return "NORMAL";
     case Status.REVIEWED:

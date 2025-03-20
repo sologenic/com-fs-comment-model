@@ -47,43 +47,47 @@ export function orderToJSON(object) {
 }
 export var Status;
 (function (Status) {
-    Status[Status["NORMAL"] = 0] = "NORMAL";
-    Status[Status["REVIEWED"] = 1] = "REVIEWED";
-    Status[Status["REVIEW_REQUESTED"] = 2] = "REVIEW_REQUESTED";
-    Status[Status["ADMIN_DELETED"] = 3] = "ADMIN_DELETED";
-    Status[Status["ADMIN_DELETED_CASCADE"] = 4] = "ADMIN_DELETED_CASCADE";
+    Status[Status["NOT_USED_STATUS"] = 0] = "NOT_USED_STATUS";
+    Status[Status["NORMAL"] = 1] = "NORMAL";
+    Status[Status["REVIEWED"] = 2] = "REVIEWED";
+    Status[Status["REVIEW_REQUESTED"] = 3] = "REVIEW_REQUESTED";
+    Status[Status["ADMIN_DELETED"] = 4] = "ADMIN_DELETED";
+    Status[Status["ADMIN_DELETED_CASCADE"] = 5] = "ADMIN_DELETED_CASCADE";
     /** DELETED - Deleted by user or moderator */
-    Status[Status["DELETED"] = 5] = "DELETED";
+    Status[Status["DELETED"] = 6] = "DELETED";
     /** DELETED_CASCADE - Deleted by moderator and all children are deleted as well */
-    Status[Status["DELETED_CASCADE"] = 6] = "DELETED_CASCADE";
+    Status[Status["DELETED_CASCADE"] = 7] = "DELETED_CASCADE";
     /** READ - Read by admin */
-    Status[Status["READ"] = 7] = "READ";
+    Status[Status["READ"] = 8] = "READ";
     Status[Status["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(Status || (Status = {}));
 export function statusFromJSON(object) {
     switch (object) {
         case 0:
+        case "NOT_USED_STATUS":
+            return Status.NOT_USED_STATUS;
+        case 1:
         case "NORMAL":
             return Status.NORMAL;
-        case 1:
+        case 2:
         case "REVIEWED":
             return Status.REVIEWED;
-        case 2:
+        case 3:
         case "REVIEW_REQUESTED":
             return Status.REVIEW_REQUESTED;
-        case 3:
+        case 4:
         case "ADMIN_DELETED":
             return Status.ADMIN_DELETED;
-        case 4:
+        case 5:
         case "ADMIN_DELETED_CASCADE":
             return Status.ADMIN_DELETED_CASCADE;
-        case 5:
+        case 6:
         case "DELETED":
             return Status.DELETED;
-        case 6:
+        case 7:
         case "DELETED_CASCADE":
             return Status.DELETED_CASCADE;
-        case 7:
+        case 8:
         case "READ":
             return Status.READ;
         case -1:
@@ -94,6 +98,8 @@ export function statusFromJSON(object) {
 }
 export function statusToJSON(object) {
     switch (object) {
+        case Status.NOT_USED_STATUS:
+            return "NOT_USED_STATUS";
         case Status.NORMAL:
             return "NORMAL";
         case Status.REVIEWED:

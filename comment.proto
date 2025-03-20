@@ -58,14 +58,15 @@ enum Order {
 }
 
 enum Status {
-    NORMAL = 0;
-    REVIEWED = 1;
-    REVIEW_REQUESTED = 2;
-    ADMIN_DELETED = 3;
-    ADMIN_DELETED_CASCADE = 4;
-    DELETED = 5; // Deleted by user or moderator
-    DELETED_CASCADE = 6; // Deleted by moderator and all children are deleted as well
-    READ = 7; // Read by admin
+    NOT_USED_STATUS = 0;
+    NORMAL = 1;
+    REVIEWED = 2;
+    REVIEW_REQUESTED = 3;
+    ADMIN_DELETED = 4;
+    ADMIN_DELETED_CASCADE = 5;
+    DELETED = 6; // Deleted by user or moderator
+    DELETED_CASCADE = 7; // Deleted by moderator and all children are deleted as well
+    READ = 8; // Read by admin
 }
 
 enum Reason {

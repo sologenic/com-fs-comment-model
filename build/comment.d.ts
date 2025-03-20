@@ -10,17 +10,18 @@ export declare enum Order {
 export declare function orderFromJSON(object: any): Order;
 export declare function orderToJSON(object: Order): string;
 export declare enum Status {
-    NORMAL = 0,
-    REVIEWED = 1,
-    REVIEW_REQUESTED = 2,
-    ADMIN_DELETED = 3,
-    ADMIN_DELETED_CASCADE = 4,
+    NOT_USED_STATUS = 0,
+    NORMAL = 1,
+    REVIEWED = 2,
+    REVIEW_REQUESTED = 3,
+    ADMIN_DELETED = 4,
+    ADMIN_DELETED_CASCADE = 5,
     /** DELETED - Deleted by user or moderator */
-    DELETED = 5,
+    DELETED = 6,
     /** DELETED_CASCADE - Deleted by moderator and all children are deleted as well */
-    DELETED_CASCADE = 6,
+    DELETED_CASCADE = 7,
     /** READ - Read by admin */
-    READ = 7,
+    READ = 8,
     UNRECOGNIZED = -1
 }
 export declare function statusFromJSON(object: any): Status;
