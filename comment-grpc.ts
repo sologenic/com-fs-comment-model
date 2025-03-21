@@ -22,10 +22,10 @@ import { Empty } from "./google/protobuf/Empty";
 
 export const protobufPackage = "comment";
 
-export type UserCommentServiceService = typeof UserCommentServiceService;
-export const UserCommentServiceService = {
+export type CommentServiceService = typeof CommentServiceService;
+export const CommentServiceService = {
   get: {
-    path: "/comment.UserCommentService/Get",
+    path: "/comment.CommentService/Get",
     requestStream: false,
     responseStream: false,
     requestSerialize: (value: CommentRequest) => Buffer.from(CommentRequest.encode(value).finish()),
@@ -34,7 +34,7 @@ export const UserCommentServiceService = {
     responseDeserialize: (value: Buffer) => Comments.decode(value),
   },
   count: {
-    path: "/comment.UserCommentService/Count",
+    path: "/comment.CommentService/Count",
     requestStream: false,
     responseStream: false,
     requestSerialize: (value: BaseRequest) => Buffer.from(BaseRequest.encode(value).finish()),
@@ -43,7 +43,7 @@ export const UserCommentServiceService = {
     responseDeserialize: (value: Buffer) => Counts.decode(value),
   },
   upsert: {
-    path: "/comment.UserCommentService/Upsert",
+    path: "/comment.CommentService/Upsert",
     requestStream: false,
     responseStream: false,
     requestSerialize: (value: Comment) => Buffer.from(Comment.encode(value).finish()),
@@ -52,7 +52,7 @@ export const UserCommentServiceService = {
     responseDeserialize: (value: Buffer) => Empty.decode(value),
   },
   delete: {
-    path: "/comment.UserCommentService/Delete",
+    path: "/comment.CommentService/Delete",
     requestStream: false,
     responseStream: false,
     requestSerialize: (value: BaseRequest) => Buffer.from(BaseRequest.encode(value).finish()),
@@ -62,14 +62,14 @@ export const UserCommentServiceService = {
   },
 } as const;
 
-export interface UserCommentServiceServer extends UntypedServiceImplementation {
+export interface CommentServiceServer extends UntypedServiceImplementation {
   get: handleUnaryCall<CommentRequest, Comments>;
   count: handleUnaryCall<BaseRequest, Counts>;
   upsert: handleUnaryCall<Comment, Empty>;
   delete: handleUnaryCall<BaseRequest, Empty>;
 }
 
-export interface UserCommentServiceClient extends Client {
+export interface CommentServiceClient extends Client {
   get(request: CommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
   get(
     request: CommentRequest,
@@ -120,11 +120,11 @@ export interface UserCommentServiceClient extends Client {
   ): ClientUnaryCall;
 }
 
-export const UserCommentServiceClient = makeGenericClientConstructor(
-  UserCommentServiceService,
-  "comment.UserCommentService",
+export const CommentServiceClient = makeGenericClientConstructor(
+  CommentServiceService,
+  "comment.CommentService",
 ) as unknown as {
-  new (address: string, credentials: ChannelCredentials, options?: Partial<ClientOptions>): UserCommentServiceClient;
-  service: typeof UserCommentServiceService;
+  new (address: string, credentials: ChannelCredentials, options?: Partial<ClientOptions>): CommentServiceClient;
+  service: typeof CommentServiceService;
   serviceName: string;
 };

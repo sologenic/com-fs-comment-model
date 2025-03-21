@@ -7,7 +7,7 @@ import "comment.proto";
 
 option go_package = "github.com/sologenic/com-fs-comment-model;comment";
 
-service UserCommentService {
+service CommentService {
     rpc Get(CommentRequest) returns (Comments) {}
     rpc Count(BaseRequest) returns (Counts) {} 
     rpc Upsert(Comment) returns (google.protobuf.Empty) {}

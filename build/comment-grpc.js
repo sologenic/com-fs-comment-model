@@ -8,9 +8,9 @@ import { makeGenericClientConstructor, } from "@grpc/grpc-js";
 import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 export const protobufPackage = "comment";
-export const UserCommentServiceService = {
+export const CommentServiceService = {
     get: {
-        path: "/comment.UserCommentService/Get",
+        path: "/comment.CommentService/Get",
         requestStream: false,
         responseStream: false,
         requestSerialize: (value) => Buffer.from(CommentRequest.encode(value).finish()),
@@ -19,7 +19,7 @@ export const UserCommentServiceService = {
         responseDeserialize: (value) => Comments.decode(value),
     },
     count: {
-        path: "/comment.UserCommentService/Count",
+        path: "/comment.CommentService/Count",
         requestStream: false,
         responseStream: false,
         requestSerialize: (value) => Buffer.from(BaseRequest.encode(value).finish()),
@@ -28,7 +28,7 @@ export const UserCommentServiceService = {
         responseDeserialize: (value) => Counts.decode(value),
     },
     upsert: {
-        path: "/comment.UserCommentService/Upsert",
+        path: "/comment.CommentService/Upsert",
         requestStream: false,
         responseStream: false,
         requestSerialize: (value) => Buffer.from(Comment.encode(value).finish()),
@@ -37,7 +37,7 @@ export const UserCommentServiceService = {
         responseDeserialize: (value) => Empty.decode(value),
     },
     delete: {
-        path: "/comment.UserCommentService/Delete",
+        path: "/comment.CommentService/Delete",
         requestStream: false,
         responseStream: false,
         requestSerialize: (value) => Buffer.from(BaseRequest.encode(value).finish()),
@@ -46,4 +46,4 @@ export const UserCommentServiceService = {
         responseDeserialize: (value) => Empty.decode(value),
     },
 };
-export const UserCommentServiceClient = makeGenericClientConstructor(UserCommentServiceService, "comment.UserCommentService");
+export const CommentServiceClient = makeGenericClientConstructor(CommentServiceService, "comment.CommentService");

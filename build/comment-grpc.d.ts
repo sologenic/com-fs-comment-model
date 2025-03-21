@@ -4,10 +4,10 @@ import { type CallOptions, ChannelCredentials, Client, type ClientOptions, type 
 import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 export declare const protobufPackage = "comment";
-export type UserCommentServiceService = typeof UserCommentServiceService;
-export declare const UserCommentServiceService: {
+export type CommentServiceService = typeof CommentServiceService;
+export declare const CommentServiceService: {
     readonly get: {
-        readonly path: "/comment.UserCommentService/Get";
+        readonly path: "/comment.CommentService/Get";
         readonly requestStream: false;
         readonly responseStream: false;
         readonly requestSerialize: (value: CommentRequest) => Buffer;
@@ -16,7 +16,7 @@ export declare const UserCommentServiceService: {
         readonly responseDeserialize: (value: Buffer) => Comments;
     };
     readonly count: {
-        readonly path: "/comment.UserCommentService/Count";
+        readonly path: "/comment.CommentService/Count";
         readonly requestStream: false;
         readonly responseStream: false;
         readonly requestSerialize: (value: BaseRequest) => Buffer;
@@ -25,7 +25,7 @@ export declare const UserCommentServiceService: {
         readonly responseDeserialize: (value: Buffer) => Counts;
     };
     readonly upsert: {
-        readonly path: "/comment.UserCommentService/Upsert";
+        readonly path: "/comment.CommentService/Upsert";
         readonly requestStream: false;
         readonly responseStream: false;
         readonly requestSerialize: (value: Comment) => Buffer;
@@ -34,7 +34,7 @@ export declare const UserCommentServiceService: {
         readonly responseDeserialize: (value: Buffer) => Empty;
     };
     readonly delete: {
-        readonly path: "/comment.UserCommentService/Delete";
+        readonly path: "/comment.CommentService/Delete";
         readonly requestStream: false;
         readonly responseStream: false;
         readonly requestSerialize: (value: BaseRequest) => Buffer;
@@ -43,13 +43,13 @@ export declare const UserCommentServiceService: {
         readonly responseDeserialize: (value: Buffer) => Empty;
     };
 };
-export interface UserCommentServiceServer extends UntypedServiceImplementation {
+export interface CommentServiceServer extends UntypedServiceImplementation {
     get: handleUnaryCall<CommentRequest, Comments>;
     count: handleUnaryCall<BaseRequest, Counts>;
     upsert: handleUnaryCall<Comment, Empty>;
     delete: handleUnaryCall<BaseRequest, Empty>;
 }
-export interface UserCommentServiceClient extends Client {
+export interface CommentServiceClient extends Client {
     get(request: CommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
     get(request: CommentRequest, metadata: Metadata, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
     get(request: CommentRequest, metadata: Metadata, options: Partial<CallOptions>, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
@@ -63,8 +63,8 @@ export interface UserCommentServiceClient extends Client {
     delete(request: BaseRequest, metadata: Metadata, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
     delete(request: BaseRequest, metadata: Metadata, options: Partial<CallOptions>, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
 }
-export declare const UserCommentServiceClient: {
-    new (address: string, credentials: ChannelCredentials, options?: Partial<ClientOptions>): UserCommentServiceClient;
-    service: typeof UserCommentServiceService;
+export declare const CommentServiceClient: {
+    new (address: string, credentials: ChannelCredentials, options?: Partial<ClientOptions>): CommentServiceClient;
+    service: typeof CommentServiceService;
     serviceName: string;
 };

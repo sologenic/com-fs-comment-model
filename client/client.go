@@ -24,17 +24,17 @@ import (
 const endpoint = "COMMENT_STORE"
 
 var (
-	client     grpcdef.UserCommentServiceClient
+	client     grpcdef.CommentServiceClient
 	grpcClient *grpcclient.GRPCClient
 )
 
 func initClient() {
 	grpcClient = grpcclient.InitClient(endpoint)
-	cl := grpcdef.NewUserCommentServiceClient(grpcClient.Conn)
+	cl := grpcdef.NewCommentServiceClient(grpcClient.Conn)
 	client = cl
 }
 
-func Client() grpcdef.UserCommentServiceClient {
+func Client() grpcdef.CommentServiceClient {
 	if client == nil {
 		initClient()
 	}
