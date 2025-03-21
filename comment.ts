@@ -256,7 +256,7 @@ export interface Comment {
   OrganizationID: string;
   /** Open list of tags (e.g., support ticket categories, etc.) */
   Tags: string[];
-  /** The files attached to the comment */
+  /** Files attached to the comment */
   Files: File[];
   Status: Status;
   Reason: Reason;
@@ -269,6 +269,8 @@ export interface File {
   /** The reference to the file */
   Reference: string;
   Extension: string;
+  /** User defined name of the file, used as a "description" and not to reference the file */
+  Name?: string | undefined;
 }
 
 /** Supports the return of a tree of comments */
@@ -617,7 +619,7 @@ export const Comment = {
 };
 
 function createBaseFile(): File {
-  return { Reference: "", Extension: "" };
+  return { Reference: "", Extension: "", Name: undefined };
 }
 
 export const File = {
@@ -627,6 +629,9 @@ export const File = {
     }
     if (message.Extension !== "") {
       writer.uint32(18).string(message.Extension);
+    }
+    if (message.Name !== undefined) {
+      writer.uint32(26).string(message.Name);
     }
     return writer;
   },
@@ -652,6 +657,13 @@ export const File = {
 
           message.Extension = reader.string();
           continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.Name = reader.string();
+          continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -665,6 +677,7 @@ export const File = {
     return {
       Reference: isSet(object.Reference) ? globalThis.String(object.Reference) : "",
       Extension: isSet(object.Extension) ? globalThis.String(object.Extension) : "",
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : undefined,
     };
   },
 
@@ -676,6 +689,9 @@ export const File = {
     if (message.Extension !== "") {
       obj.Extension = message.Extension;
     }
+    if (message.Name !== undefined) {
+      obj.Name = message.Name;
+    }
     return obj;
   },
 
@@ -686,6 +702,7 @@ export const File = {
     const message = createBaseFile();
     message.Reference = object.Reference ?? "";
     message.Extension = object.Extension ?? "";
+    message.Name = object.Name ?? undefined;
     return message;
   },
 };

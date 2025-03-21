@@ -65,7 +65,7 @@ export interface Comment {
     OrganizationID: string;
     /** Open list of tags (e.g., support ticket categories, etc.) */
     Tags: string[];
-    /** The files attached to the comment */
+    /** Files attached to the comment */
     Files: File[];
     Status: Status;
     Reason: Reason;
@@ -77,6 +77,8 @@ export interface File {
     /** The reference to the file */
     Reference: string;
     Extension: string;
+    /** User defined name of the file, used as a "description" and not to reference the file */
+    Name?: string | undefined;
 }
 /** Supports the return of a tree of comments */
 export interface Comments {
@@ -148,6 +150,7 @@ export declare const Comment: {
         Files?: {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[] | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
@@ -177,15 +180,19 @@ export declare const Comment: {
         Files?: ({
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[] & ({
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         } & {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         } & { [K_2 in Exclude<keyof I["Files"][number], keyof File>]: never; })[] & { [K_3 in Exclude<keyof I["Files"], keyof {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[]>]: never; }) | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
@@ -211,6 +218,7 @@ export declare const Comment: {
         Files?: {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[] | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
@@ -240,15 +248,19 @@ export declare const Comment: {
         Files?: ({
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[] & ({
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         } & {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         } & { [K_7 in Exclude<keyof I_1["Files"][number], keyof File>]: never; })[] & { [K_8 in Exclude<keyof I_1["Files"], keyof {
             Reference?: string | undefined;
             Extension?: string | undefined;
+            Name?: string | undefined;
         }[]>]: never; }) | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
@@ -264,16 +276,20 @@ export declare const File: {
     create<I extends {
         Reference?: string | undefined;
         Extension?: string | undefined;
+        Name?: string | undefined;
     } & {
         Reference?: string | undefined;
         Extension?: string | undefined;
+        Name?: string | undefined;
     } & { [K in Exclude<keyof I, keyof File>]: never; }>(base?: I | undefined): File;
     fromPartial<I_1 extends {
         Reference?: string | undefined;
         Extension?: string | undefined;
+        Name?: string | undefined;
     } & {
         Reference?: string | undefined;
         Extension?: string | undefined;
+        Name?: string | undefined;
     } & { [K_1 in Exclude<keyof I_1, keyof File>]: never; }>(object: I_1): File;
 };
 export declare const Comments: {
@@ -302,6 +318,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -331,6 +348,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -358,6 +376,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -385,6 +404,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -409,6 +429,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -438,15 +459,19 @@ export declare const Comments: {
                 Files?: ({
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] & ({
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 } & {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 } & { [K_2 in Exclude<keyof I["CommentResult"][number]["Comments"][number]["Files"][number], keyof File>]: never; })[] & { [K_3 in Exclude<keyof I["CommentResult"][number]["Comments"][number]["Files"], keyof {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[]>]: never; }) | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -471,6 +496,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -498,6 +524,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -528,6 +555,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -557,6 +585,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -584,6 +613,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -611,6 +641,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -635,6 +666,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -664,15 +696,19 @@ export declare const Comments: {
                 Files?: ({
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] & ({
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 } & {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 } & { [K_11 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number]["Files"][number], keyof File>]: never; })[] & { [K_12 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number]["Files"], keyof {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[]>]: never; }) | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -697,6 +733,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -724,6 +761,7 @@ export declare const Comments: {
                 Files?: {
                     Reference?: string | undefined;
                     Extension?: string | undefined;
+                    Name?: string | undefined;
                 }[] | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
@@ -759,6 +797,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -786,6 +825,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -810,6 +850,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -839,15 +880,19 @@ export declare const CommentResult: {
             Files?: ({
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] & ({
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             } & {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             } & { [K_2 in Exclude<keyof I["Comments"][number]["Files"][number], keyof File>]: never; })[] & { [K_3 in Exclude<keyof I["Comments"][number]["Files"], keyof {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[]>]: never; }) | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -872,6 +917,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -900,6 +946,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -927,6 +974,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -951,6 +999,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -980,15 +1029,19 @@ export declare const CommentResult: {
             Files?: ({
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] & ({
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             } & {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             } & { [K_9 in Exclude<keyof I_1["Comments"][number]["Files"][number], keyof File>]: never; })[] & { [K_10 in Exclude<keyof I_1["Comments"][number]["Files"], keyof {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[]>]: never; }) | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
@@ -1013,6 +1066,7 @@ export declare const CommentResult: {
             Files?: {
                 Reference?: string | undefined;
                 Extension?: string | undefined;
+                Name?: string | undefined;
             }[] | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;

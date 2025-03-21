@@ -489,7 +489,7 @@ export const Comment = {
     },
 };
 function createBaseFile() {
-    return { Reference: "", Extension: "" };
+    return { Reference: "", Extension: "", Name: undefined };
 }
 export const File = {
     encode(message, writer = _m0.Writer.create()) {
@@ -498,6 +498,9 @@ export const File = {
         }
         if (message.Extension !== "") {
             writer.uint32(18).string(message.Extension);
+        }
+        if (message.Name !== undefined) {
+            writer.uint32(26).string(message.Name);
         }
         return writer;
     },
@@ -520,6 +523,12 @@ export const File = {
                     }
                     message.Extension = reader.string();
                     continue;
+                case 3:
+                    if (tag !== 26) {
+                        break;
+                    }
+                    message.Name = reader.string();
+                    continue;
             }
             if ((tag & 7) === 4 || tag === 0) {
                 break;
@@ -532,6 +541,7 @@ export const File = {
         return {
             Reference: isSet(object.Reference) ? globalThis.String(object.Reference) : "",
             Extension: isSet(object.Extension) ? globalThis.String(object.Extension) : "",
+            Name: isSet(object.Name) ? globalThis.String(object.Name) : undefined,
         };
     },
     toJSON(message) {
@@ -542,16 +552,20 @@ export const File = {
         if (message.Extension !== "") {
             obj.Extension = message.Extension;
         }
+        if (message.Name !== undefined) {
+            obj.Name = message.Name;
+        }
         return obj;
     },
     create(base) {
         return File.fromPartial(base !== null && base !== void 0 ? base : {});
     },
     fromPartial(object) {
-        var _a, _b;
+        var _a, _b, _c;
         const message = createBaseFile();
         message.Reference = (_a = object.Reference) !== null && _a !== void 0 ? _a : "";
         message.Extension = (_b = object.Extension) !== null && _b !== void 0 ? _b : "";
+        message.Name = (_c = object.Name) !== null && _c !== void 0 ? _c : undefined;
         return message;
     },
 };
