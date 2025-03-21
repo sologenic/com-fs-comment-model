@@ -256,15 +256,19 @@ export interface Comment {
   OrganizationID: string;
   /** Open list of tags (e.g., support ticket categories, etc.) */
   Tags: string[];
-  /** Indicates whether this comment has an associated file, default is false */
-  HasFile: boolean;
-  /** Extension of the associated file (e.g., "pdf", "jpg") */
-  FileExtension?: string | undefined;
+  /** The files attached to the comment */
+  Files: File[];
   Status: Status;
   Reason: Reason;
   Reporter: string;
   /** Requester of the deletion of this comment, required for ownership checks and process decoupling */
   DeletionAccount: string;
+}
+
+export interface File {
+  /** The reference to the file */
+  Reference: string;
+  Extension: string;
 }
 
 /** Supports the return of a tree of comments */
@@ -337,8 +341,7 @@ function createBaseComment(): Comment {
     RootType: 0,
     OrganizationID: "",
     Tags: [],
-    HasFile: false,
-    FileExtension: undefined,
+    Files: [],
     Status: 0,
     Reason: 0,
     Reporter: "",
@@ -378,11 +381,8 @@ export const Comment = {
     for (const v of message.Tags) {
       writer.uint32(82).string(v!);
     }
-    if (message.HasFile !== false) {
-      writer.uint32(88).bool(message.HasFile);
-    }
-    if (message.FileExtension !== undefined) {
-      writer.uint32(98).string(message.FileExtension);
+    for (const v of message.Files) {
+      File.encode(v!, writer.uint32(90).fork()).ldelim();
     }
     if (message.Status !== 0) {
       writer.uint32(400).int32(message.Status);
@@ -477,18 +477,11 @@ export const Comment = {
           message.Tags.push(reader.string());
           continue;
         case 11:
-          if (tag !== 88) {
+          if (tag !== 90) {
             break;
           }
 
-          message.HasFile = reader.bool();
-          continue;
-        case 12:
-          if (tag !== 98) {
-            break;
-          }
-
-          message.FileExtension = reader.string();
+          message.Files.push(File.decode(reader, reader.uint32()));
           continue;
         case 50:
           if (tag !== 400) {
@@ -539,8 +532,7 @@ export const Comment = {
       RootType: isSet(object.RootType) ? sourceTypeFromJSON(object.RootType) : 0,
       OrganizationID: isSet(object.OrganizationID) ? globalThis.String(object.OrganizationID) : "",
       Tags: globalThis.Array.isArray(object?.Tags) ? object.Tags.map((e: any) => globalThis.String(e)) : [],
-      HasFile: isSet(object.HasFile) ? globalThis.Boolean(object.HasFile) : false,
-      FileExtension: isSet(object.FileExtension) ? globalThis.String(object.FileExtension) : undefined,
+      Files: globalThis.Array.isArray(object?.Files) ? object.Files.map((e: any) => File.fromJSON(e)) : [],
       Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
       Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
       Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
@@ -580,11 +572,8 @@ export const Comment = {
     if (message.Tags?.length) {
       obj.Tags = message.Tags;
     }
-    if (message.HasFile !== false) {
-      obj.HasFile = message.HasFile;
-    }
-    if (message.FileExtension !== undefined) {
-      obj.FileExtension = message.FileExtension;
+    if (message.Files?.length) {
+      obj.Files = message.Files.map((e) => File.toJSON(e));
     }
     if (message.Status !== 0) {
       obj.Status = statusToJSON(message.Status);
@@ -618,12 +607,85 @@ export const Comment = {
     message.RootType = object.RootType ?? 0;
     message.OrganizationID = object.OrganizationID ?? "";
     message.Tags = object.Tags?.map((e) => e) || [];
-    message.HasFile = object.HasFile ?? false;
-    message.FileExtension = object.FileExtension ?? undefined;
+    message.Files = object.Files?.map((e) => File.fromPartial(e)) || [];
     message.Status = object.Status ?? 0;
     message.Reason = object.Reason ?? 0;
     message.Reporter = object.Reporter ?? "";
     message.DeletionAccount = object.DeletionAccount ?? "";
+    return message;
+  },
+};
+
+function createBaseFile(): File {
+  return { Reference: "", Extension: "" };
+}
+
+export const File = {
+  encode(message: File, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.Reference !== "") {
+      writer.uint32(10).string(message.Reference);
+    }
+    if (message.Extension !== "") {
+      writer.uint32(18).string(message.Extension);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): File {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFile();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.Reference = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.Extension = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): File {
+    return {
+      Reference: isSet(object.Reference) ? globalThis.String(object.Reference) : "",
+      Extension: isSet(object.Extension) ? globalThis.String(object.Extension) : "",
+    };
+  },
+
+  toJSON(message: File): unknown {
+    const obj: any = {};
+    if (message.Reference !== "") {
+      obj.Reference = message.Reference;
+    }
+    if (message.Extension !== "") {
+      obj.Extension = message.Extension;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<File>, I>>(base?: I): File {
+    return File.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<File>, I>>(object: I): File {
+    const message = createBaseFile();
+    message.Reference = object.Reference ?? "";
+    message.Extension = object.Extension ?? "";
     return message;
   },
 };
