@@ -65,6 +65,10 @@ export interface Comment {
     OrganizationID: string;
     /** Open list of tags (e.g., support ticket categories, etc.) */
     Tags: string[];
+    /** Indicates whether this comment has an associated file, default is false */
+    HasFile: boolean;
+    /** Extension of the associated file (e.g., "pdf", "jpg") */
+    FileExtension?: string | undefined;
     Status: Status;
     Reason: Reason;
     Reporter: string;
@@ -138,6 +142,8 @@ export declare const Comment: {
         RootType?: SourceType | undefined;
         OrganizationID?: string | undefined;
         Tags?: string[] | undefined;
+        HasFile?: boolean | undefined;
+        FileExtension?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -163,6 +169,8 @@ export declare const Comment: {
         RootType?: SourceType | undefined;
         OrganizationID?: string | undefined;
         Tags?: (string[] & string[] & { [K_1 in Exclude<keyof I["Tags"], keyof string[]>]: never; }) | undefined;
+        HasFile?: boolean | undefined;
+        FileExtension?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -184,6 +192,8 @@ export declare const Comment: {
         RootType?: SourceType | undefined;
         OrganizationID?: string | undefined;
         Tags?: string[] | undefined;
+        HasFile?: boolean | undefined;
+        FileExtension?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -209,6 +219,8 @@ export declare const Comment: {
         RootType?: SourceType | undefined;
         OrganizationID?: string | undefined;
         Tags?: (string[] & string[] & { [K_4 in Exclude<keyof I_1["Tags"], keyof string[]>]: never; }) | undefined;
+        HasFile?: boolean | undefined;
+        FileExtension?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -238,6 +250,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -263,6 +277,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -286,6 +302,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -309,6 +327,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -329,6 +349,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -354,6 +376,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: (string[] & string[] & { [K_1 in Exclude<keyof I["CommentResult"][number]["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -374,6 +398,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -397,6 +423,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -423,6 +451,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -448,6 +478,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -471,6 +503,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -494,6 +528,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -514,6 +550,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -539,6 +577,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: (string[] & string[] & { [K_8 in Exclude<keyof I_1["CommentResult"][number]["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -559,6 +599,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -582,6 +624,8 @@ export declare const Comments: {
                 RootType?: SourceType | undefined;
                 OrganizationID?: string | undefined;
                 Tags?: string[] | undefined;
+                HasFile?: boolean | undefined;
+                FileExtension?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -613,6 +657,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -636,6 +682,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -656,6 +704,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -681,6 +731,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: (string[] & string[] & { [K_1 in Exclude<keyof I["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -701,6 +753,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -725,6 +779,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -748,6 +804,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -768,6 +826,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -793,6 +853,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: (string[] & string[] & { [K_6 in Exclude<keyof I_1["Comments"][number]["Tags"], keyof string[]>]: never; }) | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -813,6 +875,8 @@ export declare const CommentResult: {
             RootType?: SourceType | undefined;
             OrganizationID?: string | undefined;
             Tags?: string[] | undefined;
+            HasFile?: boolean | undefined;
+            FileExtension?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
