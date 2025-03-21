@@ -17,11 +17,18 @@ message Comment {
     SourceType RootType = 8; // The root comment type (first non comment type in the thread)
     string OrganizationID = 9; // The organization ID of the comment
     repeated string Tags = 10; // Open list of tags (e.g., support ticket categories, etc.)
+    repeated File Files = 11; // Files attached to the comment
 
     Status Status = 50;
     Reason Reason = 51;
     string Reporter = 52;
     string DeletionAccount = 53; // Requester of the deletion of this comment, required for ownership checks and process decoupling
+}
+
+message File {
+    string Reference = 1; // The reference to the file
+    string Extension = 2;
+    optional string Name = 3; // User defined name of the file, used as a "description" and not to reference the file
 }
 
 // Supports the return of a tree of comments
