@@ -99,6 +99,7 @@ message BaseRequest {
     optional string AccountID = 4;
     repeated string CommentID = 5;
     optional string OrganizationID = 6;
+    repeated SourceType SensitiveSourceTypes = 7; // Source types to be excluded from query results due to user permission restrictions
 }
 
 message CommentRequest {

@@ -112,6 +112,8 @@ export interface BaseRequest {
     AccountID?: string | undefined;
     CommentID: string[];
     OrganizationID?: string | undefined;
+    /** Source types to be excluded from query results due to user permission restrictions */
+    SensitiveSourceTypes: SourceType[];
 }
 export interface CommentRequest {
     BaseRequest: BaseRequest | undefined;
@@ -1178,6 +1180,7 @@ export declare const BaseRequest: {
         AccountID?: string | undefined;
         CommentID?: string[] | undefined;
         OrganizationID?: string | undefined;
+        SensitiveSourceTypes?: SourceType[] | undefined;
     } & {
         Network?: Network | undefined;
         SourceType?: SourceType | undefined;
@@ -1185,7 +1188,8 @@ export declare const BaseRequest: {
         AccountID?: string | undefined;
         CommentID?: (string[] & string[] & { [K in Exclude<keyof I["CommentID"], keyof string[]>]: never; }) | undefined;
         OrganizationID?: string | undefined;
-    } & { [K_1 in Exclude<keyof I, keyof BaseRequest>]: never; }>(base?: I | undefined): BaseRequest;
+        SensitiveSourceTypes?: (SourceType[] & SourceType[] & { [K_1 in Exclude<keyof I["SensitiveSourceTypes"], keyof SourceType[]>]: never; }) | undefined;
+    } & { [K_2 in Exclude<keyof I, keyof BaseRequest>]: never; }>(base?: I | undefined): BaseRequest;
     fromPartial<I_1 extends {
         Network?: Network | undefined;
         SourceType?: SourceType | undefined;
@@ -1193,14 +1197,16 @@ export declare const BaseRequest: {
         AccountID?: string | undefined;
         CommentID?: string[] | undefined;
         OrganizationID?: string | undefined;
+        SensitiveSourceTypes?: SourceType[] | undefined;
     } & {
         Network?: Network | undefined;
         SourceType?: SourceType | undefined;
         Source?: string | undefined;
         AccountID?: string | undefined;
-        CommentID?: (string[] & string[] & { [K_2 in Exclude<keyof I_1["CommentID"], keyof string[]>]: never; }) | undefined;
+        CommentID?: (string[] & string[] & { [K_3 in Exclude<keyof I_1["CommentID"], keyof string[]>]: never; }) | undefined;
         OrganizationID?: string | undefined;
-    } & { [K_3 in Exclude<keyof I_1, keyof BaseRequest>]: never; }>(object: I_1): BaseRequest;
+        SensitiveSourceTypes?: (SourceType[] & SourceType[] & { [K_4 in Exclude<keyof I_1["SensitiveSourceTypes"], keyof SourceType[]>]: never; }) | undefined;
+    } & { [K_5 in Exclude<keyof I_1, keyof BaseRequest>]: never; }>(object: I_1): BaseRequest;
 };
 export declare const CommentRequest: {
     encode(message: CommentRequest, writer?: _m0.Writer): _m0.Writer;
@@ -1215,6 +1221,7 @@ export declare const CommentRequest: {
             AccountID?: string | undefined;
             CommentID?: string[] | undefined;
             OrganizationID?: string | undefined;
+            SensitiveSourceTypes?: SourceType[] | undefined;
         } | undefined;
         AdminRequest?: {
             Status?: Status | undefined;
@@ -1230,6 +1237,7 @@ export declare const CommentRequest: {
             AccountID?: string | undefined;
             CommentID?: string[] | undefined;
             OrganizationID?: string | undefined;
+            SensitiveSourceTypes?: SourceType[] | undefined;
         } & {
             Network?: Network | undefined;
             SourceType?: SourceType | undefined;
@@ -1237,17 +1245,18 @@ export declare const CommentRequest: {
             AccountID?: string | undefined;
             CommentID?: (string[] & string[] & { [K in Exclude<keyof I["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
             OrganizationID?: string | undefined;
-        } & { [K_1 in Exclude<keyof I["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
+            SensitiveSourceTypes?: (SourceType[] & SourceType[] & { [K_1 in Exclude<keyof I["BaseRequest"]["SensitiveSourceTypes"], keyof SourceType[]>]: never; }) | undefined;
+        } & { [K_2 in Exclude<keyof I["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
         AdminRequest?: ({
             Status?: Status | undefined;
             Reporter?: string | undefined;
         } & {
             Status?: Status | undefined;
             Reporter?: string | undefined;
-        } & { [K_2 in Exclude<keyof I["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
+        } & { [K_3 in Exclude<keyof I["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
         Offset?: number | undefined;
         Order?: Order | undefined;
-    } & { [K_3 in Exclude<keyof I, keyof CommentRequest>]: never; }>(base?: I | undefined): CommentRequest;
+    } & { [K_4 in Exclude<keyof I, keyof CommentRequest>]: never; }>(base?: I | undefined): CommentRequest;
     fromPartial<I_1 extends {
         BaseRequest?: {
             Network?: Network | undefined;
@@ -1256,6 +1265,7 @@ export declare const CommentRequest: {
             AccountID?: string | undefined;
             CommentID?: string[] | undefined;
             OrganizationID?: string | undefined;
+            SensitiveSourceTypes?: SourceType[] | undefined;
         } | undefined;
         AdminRequest?: {
             Status?: Status | undefined;
@@ -1271,24 +1281,26 @@ export declare const CommentRequest: {
             AccountID?: string | undefined;
             CommentID?: string[] | undefined;
             OrganizationID?: string | undefined;
+            SensitiveSourceTypes?: SourceType[] | undefined;
         } & {
             Network?: Network | undefined;
             SourceType?: SourceType | undefined;
             Source?: string | undefined;
             AccountID?: string | undefined;
-            CommentID?: (string[] & string[] & { [K_4 in Exclude<keyof I_1["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
+            CommentID?: (string[] & string[] & { [K_5 in Exclude<keyof I_1["BaseRequest"]["CommentID"], keyof string[]>]: never; }) | undefined;
             OrganizationID?: string | undefined;
-        } & { [K_5 in Exclude<keyof I_1["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
+            SensitiveSourceTypes?: (SourceType[] & SourceType[] & { [K_6 in Exclude<keyof I_1["BaseRequest"]["SensitiveSourceTypes"], keyof SourceType[]>]: never; }) | undefined;
+        } & { [K_7 in Exclude<keyof I_1["BaseRequest"], keyof BaseRequest>]: never; }) | undefined;
         AdminRequest?: ({
             Status?: Status | undefined;
             Reporter?: string | undefined;
         } & {
             Status?: Status | undefined;
             Reporter?: string | undefined;
-        } & { [K_6 in Exclude<keyof I_1["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
+        } & { [K_8 in Exclude<keyof I_1["AdminRequest"], keyof AdminRequest>]: never; }) | undefined;
         Offset?: number | undefined;
         Order?: Order | undefined;
-    } & { [K_7 in Exclude<keyof I_1, keyof CommentRequest>]: never; }>(object: I_1): CommentRequest;
+    } & { [K_9 in Exclude<keyof I_1, keyof CommentRequest>]: never; }>(object: I_1): CommentRequest;
 };
 export declare const AdminRequest: {
     encode(message: AdminRequest, writer?: _m0.Writer): _m0.Writer;
