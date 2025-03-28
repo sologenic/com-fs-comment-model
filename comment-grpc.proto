@@ -12,4 +12,6 @@ service CommentService {
     rpc Count(BaseRequest) returns (Counts) {} 
     rpc Upsert(Comment) returns (google.protobuf.Empty) {}
     rpc Delete(BaseRequest) returns (google.protobuf.Empty) {}
+    // Single get is required for producers
+    rpc GetByID(CommentID) returns (Comment) {}
 }

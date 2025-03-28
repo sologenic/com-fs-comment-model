@@ -1,7 +1,7 @@
 /// <reference types="node" />
 /// <reference types="node" />
 import { type CallOptions, ChannelCredentials, Client, type ClientOptions, type ClientUnaryCall, type handleUnaryCall, Metadata, type ServiceError, type UntypedServiceImplementation } from "@grpc/grpc-js";
-import { BaseRequest, Comment, CommentRequest, Comments, Counts } from "./comment";
+import { BaseRequest, Comment, CommentID, CommentRequest, Comments, Counts } from "./comment";
 import { Empty } from "./google/protobuf/Empty";
 export declare const protobufPackage = "comment";
 export type CommentServiceService = typeof CommentServiceService;
@@ -42,12 +42,24 @@ export declare const CommentServiceService: {
         readonly responseSerialize: (value: Empty) => Buffer;
         readonly responseDeserialize: (value: Buffer) => Empty;
     };
+    /** Single get is required for producers */
+    readonly getById: {
+        readonly path: "/comment.CommentService/GetByID";
+        readonly requestStream: false;
+        readonly responseStream: false;
+        readonly requestSerialize: (value: CommentID) => Buffer;
+        readonly requestDeserialize: (value: Buffer) => CommentID;
+        readonly responseSerialize: (value: Comment) => Buffer;
+        readonly responseDeserialize: (value: Buffer) => Comment;
+    };
 };
 export interface CommentServiceServer extends UntypedServiceImplementation {
     get: handleUnaryCall<CommentRequest, Comments>;
     count: handleUnaryCall<BaseRequest, Counts>;
     upsert: handleUnaryCall<Comment, Empty>;
     delete: handleUnaryCall<BaseRequest, Empty>;
+    /** Single get is required for producers */
+    getById: handleUnaryCall<CommentID, Comment>;
 }
 export interface CommentServiceClient extends Client {
     get(request: CommentRequest, callback: (error: ServiceError | null, response: Comments) => void): ClientUnaryCall;
@@ -62,6 +74,10 @@ export interface CommentServiceClient extends Client {
     delete(request: BaseRequest, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
     delete(request: BaseRequest, metadata: Metadata, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
     delete(request: BaseRequest, metadata: Metadata, options: Partial<CallOptions>, callback: (error: ServiceError | null, response: Empty) => void): ClientUnaryCall;
+    /** Single get is required for producers */
+    getById(request: CommentID, callback: (error: ServiceError | null, response: Comment) => void): ClientUnaryCall;
+    getById(request: CommentID, metadata: Metadata, callback: (error: ServiceError | null, response: Comment) => void): ClientUnaryCall;
+    getById(request: CommentID, metadata: Metadata, options: Partial<CallOptions>, callback: (error: ServiceError | null, response: Comment) => void): ClientUnaryCall;
 }
 export declare const CommentServiceClient: {
     new (address: string, credentials: ChannelCredentials, options?: Partial<ClientOptions>): CommentServiceClient;
