@@ -67,6 +67,7 @@ export interface Comment {
     Tags: string[];
     /** Files attached to the comment */
     Files: File[];
+    EnglishTranslation?: string | undefined;
     Status: Status;
     Reason: Reason;
     Reporter: string;
@@ -154,6 +155,7 @@ export declare const Comment: {
             Extension?: string | undefined;
             Name?: string | undefined;
         }[] | undefined;
+        EnglishTranslation?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -196,6 +198,7 @@ export declare const Comment: {
             Extension?: string | undefined;
             Name?: string | undefined;
         }[]>]: never; }) | undefined;
+        EnglishTranslation?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -222,6 +225,7 @@ export declare const Comment: {
             Extension?: string | undefined;
             Name?: string | undefined;
         }[] | undefined;
+        EnglishTranslation?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -264,6 +268,7 @@ export declare const Comment: {
             Extension?: string | undefined;
             Name?: string | undefined;
         }[]>]: never; }) | undefined;
+        EnglishTranslation?: string | undefined;
         Status?: Status | undefined;
         Reason?: Reason | undefined;
         Reporter?: string | undefined;
@@ -322,6 +327,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -352,6 +358,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -380,6 +387,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -408,6 +416,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -433,6 +442,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -475,6 +485,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[]>]: never; }) | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -500,6 +511,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -528,6 +540,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -559,6 +572,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -589,6 +603,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -617,6 +632,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -645,6 +661,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -670,6 +687,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -712,6 +730,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[]>]: never; }) | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -737,6 +756,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -765,6 +785,7 @@ export declare const Comments: {
                     Extension?: string | undefined;
                     Name?: string | undefined;
                 }[] | undefined;
+                EnglishTranslation?: string | undefined;
                 Status?: Status | undefined;
                 Reason?: Reason | undefined;
                 Reporter?: string | undefined;
@@ -801,6 +822,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -829,6 +851,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -854,6 +877,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -896,6 +920,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[]>]: never; }) | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -921,6 +946,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -950,6 +976,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -978,6 +1005,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -1003,6 +1031,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -1045,6 +1074,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[]>]: never; }) | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
@@ -1070,6 +1100,7 @@ export declare const CommentResult: {
                 Extension?: string | undefined;
                 Name?: string | undefined;
             }[] | undefined;
+            EnglishTranslation?: string | undefined;
             Status?: Status | undefined;
             Reason?: Reason | undefined;
             Reporter?: string | undefined;
