@@ -262,12 +262,15 @@ type Comment struct {
 	Tags               []string               `protobuf:"bytes,10,rep,name=Tags,proto3" json:"Tags,omitempty"`                                     // Open list of tags (e.g., support ticket categories, etc.)
 	Files              []*File                `protobuf:"bytes,11,rep,name=Files,proto3" json:"Files,omitempty"`                                   // Files attached to the comment
 	EnglishTranslation *string                `protobuf:"bytes,12,opt,name=EnglishTranslation,proto3,oneof" json:"EnglishTranslation,omitempty"`
-	Status             Status                 `protobuf:"varint,50,opt,name=Status,proto3,enum=comment.Status" json:"Status,omitempty"`
-	Reason             Reason                 `protobuf:"varint,51,opt,name=Reason,proto3,enum=comment.Reason" json:"Reason,omitempty"`
-	Reporter           string                 `protobuf:"bytes,52,opt,name=Reporter,proto3" json:"Reporter,omitempty"`
-	DeletionAccount    string                 `protobuf:"bytes,53,opt,name=DeletionAccount,proto3" json:"DeletionAccount,omitempty"` // Requester of the deletion of this comment, required for ownership checks and process decoupling
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// This comment is for the field above (EnglishTranslation). Any translation to english will be stored here, for easy access.
+	// If not present, is probably that the content is already in English
+	UserTranslation *string `protobuf:"bytes,13,opt,name=UserTranslation,proto3,oneof" json:"UserTranslation,omitempty"`
+	Status          Status  `protobuf:"varint,50,opt,name=Status,proto3,enum=comment.Status" json:"Status,omitempty"`
+	Reason          Reason  `protobuf:"varint,51,opt,name=Reason,proto3,enum=comment.Reason" json:"Reason,omitempty"`
+	Reporter        string  `protobuf:"bytes,52,opt,name=Reporter,proto3" json:"Reporter,omitempty"`
+	DeletionAccount string  `protobuf:"bytes,53,opt,name=DeletionAccount,proto3" json:"DeletionAccount,omitempty"` // Requester of the deletion of this comment, required for ownership checks and process decoupling
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Comment) Reset() {
@@ -380,6 +383,13 @@ func (x *Comment) GetFiles() []*File {
 func (x *Comment) GetEnglishTranslation() string {
 	if x != nil && x.EnglishTranslation != nil {
 		return *x.EnglishTranslation
+	}
+	return ""
+}
+
+func (x *Comment) GetUserTranslation() string {
+	if x != nil && x.UserTranslation != nil {
+		return *x.UserTranslation
 	}
 	return ""
 }
@@ -943,7 +953,7 @@ var File_comment_proto protoreflect.FileDescriptor
 
 const file_comment_proto_rawDesc = "" +
 	"\n" +
-	"\rcomment.proto\x12\acomment\x1a9sologenic/com-fs-utils-lib/models/metadata/metadata.proto\"\xf8\x04\n" +
+	"\rcomment.proto\x12\acomment\x1a9sologenic/com-fs-utils-lib/models/metadata/metadata.proto\"\xbb\x05\n" +
 	"\aComment\x12\x1c\n" +
 	"\tCommentID\x18\x01 \x01(\tR\tCommentID\x12\x1c\n" +
 	"\tAccountID\x18\x02 \x01(\tR\tAccountID\x123\n" +
@@ -959,13 +969,15 @@ const file_comment_proto_rawDesc = "" +
 	"\x04Tags\x18\n" +
 	" \x03(\tR\x04Tags\x12#\n" +
 	"\x05Files\x18\v \x03(\v2\r.comment.FileR\x05Files\x123\n" +
-	"\x12EnglishTranslation\x18\f \x01(\tH\x01R\x12EnglishTranslation\x88\x01\x01\x12'\n" +
+	"\x12EnglishTranslation\x18\f \x01(\tH\x01R\x12EnglishTranslation\x88\x01\x01\x12-\n" +
+	"\x0fUserTranslation\x18\r \x01(\tH\x02R\x0fUserTranslation\x88\x01\x01\x12'\n" +
 	"\x06Status\x182 \x01(\x0e2\x0f.comment.StatusR\x06Status\x12'\n" +
 	"\x06Reason\x183 \x01(\x0e2\x0f.comment.ReasonR\x06Reason\x12\x1a\n" +
 	"\bReporter\x184 \x01(\tR\bReporter\x12(\n" +
 	"\x0fDeletionAccount\x185 \x01(\tR\x0fDeletionAccountB\v\n" +
 	"\t_MetaDataB\x15\n" +
-	"\x13_EnglishTranslation\"d\n" +
+	"\x13_EnglishTranslationB\x12\n" +
+	"\x10_UserTranslation\"d\n" +
 	"\x04File\x12\x1c\n" +
 	"\tReference\x18\x01 \x01(\tR\tReference\x12\x1c\n" +
 	"\tExtension\x18\x02 \x01(\tR\tExtension\x12\x17\n" +

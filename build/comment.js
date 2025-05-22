@@ -234,6 +234,7 @@ function createBaseComment() {
         Tags: [],
         Files: [],
         EnglishTranslation: undefined,
+        UserTranslation: undefined,
         Status: 0,
         Reason: 0,
         Reporter: "",
@@ -277,6 +278,9 @@ export const Comment = {
         }
         if (message.EnglishTranslation !== undefined) {
             writer.uint32(98).string(message.EnglishTranslation);
+        }
+        if (message.UserTranslation !== undefined) {
+            writer.uint32(106).string(message.UserTranslation);
         }
         if (message.Status !== 0) {
             writer.uint32(400).int32(message.Status);
@@ -371,6 +375,12 @@ export const Comment = {
                     }
                     message.EnglishTranslation = reader.string();
                     continue;
+                case 13:
+                    if (tag !== 106) {
+                        break;
+                    }
+                    message.UserTranslation = reader.string();
+                    continue;
                 case 50:
                     if (tag !== 400) {
                         break;
@@ -417,6 +427,7 @@ export const Comment = {
             Tags: globalThis.Array.isArray(object === null || object === void 0 ? void 0 : object.Tags) ? object.Tags.map((e) => globalThis.String(e)) : [],
             Files: globalThis.Array.isArray(object === null || object === void 0 ? void 0 : object.Files) ? object.Files.map((e) => File.fromJSON(e)) : [],
             EnglishTranslation: isSet(object.EnglishTranslation) ? globalThis.String(object.EnglishTranslation) : undefined,
+            UserTranslation: isSet(object.UserTranslation) ? globalThis.String(object.UserTranslation) : undefined,
             Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
             Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
             Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
@@ -462,6 +473,9 @@ export const Comment = {
         if (message.EnglishTranslation !== undefined) {
             obj.EnglishTranslation = message.EnglishTranslation;
         }
+        if (message.UserTranslation !== undefined) {
+            obj.UserTranslation = message.UserTranslation;
+        }
         if (message.Status !== 0) {
             obj.Status = statusToJSON(message.Status);
         }
@@ -480,7 +494,7 @@ export const Comment = {
         return Comment.fromPartial(base !== null && base !== void 0 ? base : {});
     },
     fromPartial(object) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
         const message = createBaseComment();
         message.CommentID = (_a = object.CommentID) !== null && _a !== void 0 ? _a : "";
         message.AccountID = (_b = object.AccountID) !== null && _b !== void 0 ? _b : "";
@@ -496,10 +510,11 @@ export const Comment = {
         message.Tags = ((_j = object.Tags) === null || _j === void 0 ? void 0 : _j.map((e) => e)) || [];
         message.Files = ((_k = object.Files) === null || _k === void 0 ? void 0 : _k.map((e) => File.fromPartial(e))) || [];
         message.EnglishTranslation = (_l = object.EnglishTranslation) !== null && _l !== void 0 ? _l : undefined;
-        message.Status = (_m = object.Status) !== null && _m !== void 0 ? _m : 0;
-        message.Reason = (_o = object.Reason) !== null && _o !== void 0 ? _o : 0;
-        message.Reporter = (_p = object.Reporter) !== null && _p !== void 0 ? _p : "";
-        message.DeletionAccount = (_q = object.DeletionAccount) !== null && _q !== void 0 ? _q : "";
+        message.UserTranslation = (_m = object.UserTranslation) !== null && _m !== void 0 ? _m : undefined;
+        message.Status = (_o = object.Status) !== null && _o !== void 0 ? _o : 0;
+        message.Reason = (_p = object.Reason) !== null && _p !== void 0 ? _p : 0;
+        message.Reporter = (_q = object.Reporter) !== null && _q !== void 0 ? _q : "";
+        message.DeletionAccount = (_r = object.DeletionAccount) !== null && _r !== void 0 ? _r : "";
         return message;
     },
 };
