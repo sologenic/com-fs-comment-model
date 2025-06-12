@@ -74,6 +74,7 @@ enum Status {
     DELETED = 6; // Deleted by user or moderator
     DELETED_CASCADE = 7; // Deleted by moderator and all children are deleted as well
     READ = 8; // Read by admin
+    REPLIED = 9; // Replied by admin
 }
 
 enum Reason {
@@ -82,6 +83,7 @@ enum Reason {
     ABUSIVE = 2;
     INAPPROPRIATE = 3;
     ILLEGAL = 4;
+    RESOLVED = 5;
 }
 
 enum SourceType {

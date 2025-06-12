@@ -22,6 +22,8 @@ export declare enum Status {
     DELETED_CASCADE = 7,
     /** READ - Read by admin */
     READ = 8,
+    /** REPLIED - Replied by admin */
+    REPLIED = 9,
     UNRECOGNIZED = -1
 }
 export declare function statusFromJSON(object: any): Status;
@@ -32,6 +34,7 @@ export declare enum Reason {
     ABUSIVE = 2,
     INAPPROPRIATE = 3,
     ILLEGAL = 4,
+    RESOLVED = 5,
     UNRECOGNIZED = -1
 }
 export declare function reasonFromJSON(object: any): Reason;
