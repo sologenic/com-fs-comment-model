@@ -61,6 +61,8 @@ export var Status;
     Status[Status["READ"] = 8] = "READ";
     /** REPLIED - Replied by admin */
     Status[Status["REPLIED"] = 9] = "REPLIED";
+    /** NEW_REPLY - New reply by the original commenter, signaling that the ticket requires further attention or action */
+    Status[Status["NEW_REPLY"] = 10] = "NEW_REPLY";
     Status[Status["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(Status || (Status = {}));
 export function statusFromJSON(object) {
@@ -95,6 +97,9 @@ export function statusFromJSON(object) {
         case 9:
         case "REPLIED":
             return Status.REPLIED;
+        case 10:
+        case "NEW_REPLY":
+            return Status.NEW_REPLY;
         case -1:
         case "UNRECOGNIZED":
         default:
@@ -123,6 +128,8 @@ export function statusToJSON(object) {
             return "READ";
         case Status.REPLIED:
             return "REPLIED";
+        case Status.NEW_REPLY:
+            return "NEW_REPLY";
         case Status.UNRECOGNIZED:
         default:
             return "UNRECOGNIZED";

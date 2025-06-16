@@ -24,6 +24,8 @@ export declare enum Status {
     READ = 8,
     /** REPLIED - Replied by admin */
     REPLIED = 9,
+    /** NEW_REPLY - New reply by the original commenter, signaling that the ticket requires further attention or action */
+    NEW_REPLY = 10,
     UNRECOGNIZED = -1
 }
 export declare function statusFromJSON(object: any): Status;

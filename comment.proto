@@ -75,6 +75,7 @@ enum Status {
     DELETED_CASCADE = 7; // Deleted by moderator and all children are deleted as well
     READ = 8; // Read by admin
     REPLIED = 9; // Replied by admin
+    NEW_REPLY = 10; // New reply by the original commenter, signaling that the ticket requires further attention or action
 }
 
 enum Reason {
