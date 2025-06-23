@@ -48,6 +48,7 @@ export declare enum SourceType {
     PROPOSAL_ID = 2,
     DENOM_ID = 3,
     SUPPORT_TICKET_ID = 4,
+    COMMUNITY_POST_ID = 5,
     UNRECOGNIZED = -1
 }
 export declare function sourceTypeFromJSON(object: any): SourceType;
