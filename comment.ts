@@ -212,6 +212,7 @@ export enum SourceType {
   DENOM_ID = 3,
   SUPPORT_TICKET_ID = 4,
   COMMUNITY_POST_ID = 5,
+  FAQ_ID = 6,
   UNRECOGNIZED = -1,
 }
 
@@ -235,6 +236,9 @@ export function sourceTypeFromJSON(object: any): SourceType {
     case 5:
     case "COMMUNITY_POST_ID":
       return SourceType.COMMUNITY_POST_ID;
+    case 6:
+    case "FAQ_ID":
+      return SourceType.FAQ_ID;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -256,6 +260,8 @@ export function sourceTypeToJSON(object: SourceType): string {
       return "SUPPORT_TICKET_ID";
     case SourceType.COMMUNITY_POST_ID:
       return "COMMUNITY_POST_ID";
+    case SourceType.FAQ_ID:
+      return "FAQ_ID";
     case SourceType.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";

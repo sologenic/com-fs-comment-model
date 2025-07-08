@@ -199,6 +199,7 @@ export var SourceType;
     SourceType[SourceType["DENOM_ID"] = 3] = "DENOM_ID";
     SourceType[SourceType["SUPPORT_TICKET_ID"] = 4] = "SUPPORT_TICKET_ID";
     SourceType[SourceType["COMMUNITY_POST_ID"] = 5] = "COMMUNITY_POST_ID";
+    SourceType[SourceType["FAQ_ID"] = 6] = "FAQ_ID";
     SourceType[SourceType["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(SourceType || (SourceType = {}));
 export function sourceTypeFromJSON(object) {
@@ -221,6 +222,9 @@ export function sourceTypeFromJSON(object) {
         case 5:
         case "COMMUNITY_POST_ID":
             return SourceType.COMMUNITY_POST_ID;
+        case 6:
+        case "FAQ_ID":
+            return SourceType.FAQ_ID;
         case -1:
         case "UNRECOGNIZED":
         default:
@@ -241,6 +245,8 @@ export function sourceTypeToJSON(object) {
             return "SUPPORT_TICKET_ID";
         case SourceType.COMMUNITY_POST_ID:
             return "COMMUNITY_POST_ID";
+        case SourceType.FAQ_ID:
+            return "FAQ_ID";
         case SourceType.UNRECOGNIZED:
         default:
             return "UNRECOGNIZED";
