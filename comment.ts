@@ -290,6 +290,14 @@ export interface Comment {
   Tags: string[];
   /** Files attached to the comment */
   Files: File[];
+  EnglishTranslation?:
+    | string
+    | undefined;
+  /**
+   * This comment is for the field above (EnglishTranslation). Any translation to english will be stored here, for easy access.
+   * If not present, is probably that the content is already in English
+   */
+  UserTranslation?: string | undefined;
   Status: Status;
   Reason: Reason;
   Reporter: string;
@@ -380,6 +388,8 @@ function createBaseComment(): Comment {
     OrganizationID: "",
     Tags: [],
     Files: [],
+    EnglishTranslation: undefined,
+    UserTranslation: undefined,
     Status: 0,
     Reason: 0,
     Reporter: "",
@@ -421,6 +431,12 @@ export const Comment = {
     }
     for (const v of message.Files) {
       File.encode(v!, writer.uint32(90).fork()).ldelim();
+    }
+    if (message.EnglishTranslation !== undefined) {
+      writer.uint32(98).string(message.EnglishTranslation);
+    }
+    if (message.UserTranslation !== undefined) {
+      writer.uint32(106).string(message.UserTranslation);
     }
     if (message.Status !== 0) {
       writer.uint32(400).int32(message.Status);
@@ -521,6 +537,20 @@ export const Comment = {
 
           message.Files.push(File.decode(reader, reader.uint32()));
           continue;
+        case 12:
+          if (tag !== 98) {
+            break;
+          }
+
+          message.EnglishTranslation = reader.string();
+          continue;
+        case 13:
+          if (tag !== 106) {
+            break;
+          }
+
+          message.UserTranslation = reader.string();
+          continue;
         case 50:
           if (tag !== 400) {
             break;
@@ -571,6 +601,8 @@ export const Comment = {
       OrganizationID: isSet(object.OrganizationID) ? globalThis.String(object.OrganizationID) : "",
       Tags: globalThis.Array.isArray(object?.Tags) ? object.Tags.map((e: any) => globalThis.String(e)) : [],
       Files: globalThis.Array.isArray(object?.Files) ? object.Files.map((e: any) => File.fromJSON(e)) : [],
+      EnglishTranslation: isSet(object.EnglishTranslation) ? globalThis.String(object.EnglishTranslation) : undefined,
+      UserTranslation: isSet(object.UserTranslation) ? globalThis.String(object.UserTranslation) : undefined,
       Status: isSet(object.Status) ? statusFromJSON(object.Status) : 0,
       Reason: isSet(object.Reason) ? reasonFromJSON(object.Reason) : 0,
       Reporter: isSet(object.Reporter) ? globalThis.String(object.Reporter) : "",
@@ -613,6 +645,12 @@ export const Comment = {
     if (message.Files?.length) {
       obj.Files = message.Files.map((e) => File.toJSON(e));
     }
+    if (message.EnglishTranslation !== undefined) {
+      obj.EnglishTranslation = message.EnglishTranslation;
+    }
+    if (message.UserTranslation !== undefined) {
+      obj.UserTranslation = message.UserTranslation;
+    }
     if (message.Status !== 0) {
       obj.Status = statusToJSON(message.Status);
     }
@@ -646,6 +684,8 @@ export const Comment = {
     message.OrganizationID = object.OrganizationID ?? "";
     message.Tags = object.Tags?.map((e) => e) || [];
     message.Files = object.Files?.map((e) => File.fromPartial(e)) || [];
+    message.EnglishTranslation = object.EnglishTranslation ?? undefined;
+    message.UserTranslation = object.UserTranslation ?? undefined;
     message.Status = object.Status ?? 0;
     message.Reason = object.Reason ?? 0;
     message.Reporter = object.Reporter ?? "";
