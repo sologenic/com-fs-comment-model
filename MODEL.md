@@ -12,10 +12,9 @@
 
 ## Overview
 
-The Comment provides a comprehensive data structure for managing comment within the system. This model supports organizational context: links items to organizations via organizationid, status management: tracks status for administrative control, and more. 
+The Comment provides a comprehensive data structure for managing comment within the system. This model supports status management: tracks status for administrative control, and more. 
 
 Key features of the {model_name.lower()} model include:
-- **Organizational Context**: Links items to organizations via OrganizationID
 - **Status Management**: Tracks status for administrative control
 
 ## comment.proto
@@ -39,29 +38,19 @@ The `Comment` message provides comment data and operations.
 
 | Field Name | Type | Required/Optional | Description |
 |------------|------|-------------------|-------------|
-| SourceType | `SourceType` | Required | Type classification for this item (see related enum) |
-| Content | `string` | Required | Content value |
-| Root | `string` | Required | Root value |
-| RootType | `SourceType` | Required | Type classification for this item (see related enum) |
-| OrganizationID | `string` | Required | UUID of the organization this item belongs to |
-| Tags | `string` | Optional | Tags value |
-| Files | `File` | Optional | Files field |
 | EnglishTranslation | `string` | Optional | EnglishTranslation value |
 | UserTranslation | `string` | Optional | UserTranslation value |
 | Status | `Status` | Required | Current status of this item (see related enum) |
 | Reason | `Reason` | Required | Reason field |
 | Reporter | `string` | Required | Reporter value |
-| DeletionAccount | `string` | Required | DeletionAccount value |
 
 **Use Cases:**
 - Creating new comment records
 - Retrieving comment information
 - Updating comment data
-- Associating items with specific organizations
 - Tracking status for administrative purposes
 
 **Important Notes:**
-- The `OrganizationID` must be a valid UUID format
 - The `Status` field determines the current state of this item
 
 #### File {#file}
@@ -72,9 +61,7 @@ The `File` message provides file data and operations.
 
 | Field Name | Type | Required/Optional | Description |
 |------------|------|-------------------|-------------|
-| Reference | `string` | Required | Reference value |
 | Extension | `string` | Required | Extension value |
-| Name | `string` | Optional | The name of this item |
 
 **Use Cases:**
 - Creating new file records
