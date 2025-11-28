@@ -7,16 +7,27 @@
   - [Messages](#messages)
     - [Comment](#comment)
     - [File](#file)
+    - [Comments](#comments)
+    - [CommentResult](#commentresult)
+    - [CommentID](#commentid)
+    - [Count](#count)
+    - [Counts](#counts)
+    - [BaseRequest](#baserequest)
+    - [CommentRequest](#commentrequest)
+    - [AdminRequest](#adminrequest)
 - [Version Information](#version-information)
 - [Support](#support)
 
 ## Overview
 
-The Comment provides a comprehensive data structure for managing comment within the system. This model supports organizational context: links items to organizations via organizationid, status management: tracks status for administrative control, and more. 
+The Comment provides a comprehensive data structure for managing comment within the system. This model supports identification: provides unique identifiers for comment, metadata and audit: includes metadata and audit trails for tracking changes, organizational context: links items to organizations via organizationid, and more. 
 
 Key features of the {model_name.lower()} model include:
+- **Identification**: Provides unique identifiers for comment
+- **Metadata and Audit**: Includes metadata and audit trails for tracking changes
 - **Organizational Context**: Links items to organizations via OrganizationID
 - **Status Management**: Tracks status for administrative control
+- **Pagination Support**: Provides offset-based pagination for collections
 
 ## comment.proto
 
@@ -39,6 +50,10 @@ The `Comment` message provides comment data and operations.
 
 | Field Name | Type | Required/Optional | Description |
 |------------|------|-------------------|-------------|
+| CommentID | `string` | Required | Unique identifier for the comment |
+| AccountID | `string` | Required | Unique identifier for the account |
+| MetaData | `metadata.MetaData` | Optional | Metadata information including network and version details |
+| Source | `string` | Required | The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible |
 | SourceType | `SourceType` | Required | The item where the reply is on. Can be an NFT, etc, but can also be a comment |
 | Content | `string` | Required | Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object |
 | Root | `string` | Required | The root object ID (first non comment ID in the thread) |
@@ -61,6 +76,8 @@ The `Comment` message provides comment data and operations.
 - Tracking status for administrative purposes
 
 **Important Notes:**
+- The `CommentID` field must match a valid identifier format
+- The `AccountID` field must match a valid identifier format
 - The `OrganizationID` must be a valid UUID format
 - The `Status` field determines the current state of this item
 
@@ -83,6 +100,175 @@ The `File` message provides file data and operations.
 
 **Important Notes:**
 - This message provides the file representation
+
+#### Comments {#comments}
+
+The `Comments` message represents a collection of comment with pagination support for handling large result sets.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| CommentResult | `CommentResult` | Optional | CommentResult field |
+
+**Use Cases:**
+- Returning paginated lists of comment from queries or searches
+- Implementing pagination in comment listing APIs
+- Handling large comments efficiently
+
+**Important Notes:**
+- This message provides the comments representation
+
+#### CommentResult {#commentresult}
+
+The `CommentResult` message provides commentresult data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| Comments | `Comment` | Optional | Comments field |
+| Offset | `int32` | Optional | The ID of the next offset if there are more comments for the given select filter |
+
+**Use Cases:**
+- Creating new commentresult records
+- Retrieving commentresult information
+- Updating commentresult data
+- Providing continuation tokens for subsequent page requests
+
+**Important Notes:**
+- If `Offset` is not set (or is 0), it indicates that all available items have been returned
+- Clients should use the `Offset` value in subsequent requests to retrieve the next page of results
+
+#### CommentID {#commentid}
+
+The `CommentID` message provides commentid data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| CommentID | `string` | Required | Unique identifier for the comment |
+| Network | `metadata.Network` | Optional | Metadata information including network and version details |
+| Offset | `int64` | Optional | Offset field |
+
+**Use Cases:**
+- Creating new commentid records
+- Retrieving commentid information
+- Updating commentid data
+- Providing continuation tokens for subsequent page requests
+
+**Important Notes:**
+- The `CommentID` field must match a valid identifier format
+- If `Offset` is not set (or is 0), it indicates that all available items have been returned
+- Clients should use the `Offset` value in subsequent requests to retrieve the next page of results
+
+#### Count {#count}
+
+The `Count` message provides count data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| Count | `int64` | Required | Count field |
+| CommentID | `string` | Required | Unique identifier for the comment |
+
+**Use Cases:**
+- Creating new count records
+- Retrieving count information
+- Updating count data
+
+**Important Notes:**
+- The `CommentID` field must match a valid identifier format
+
+#### Counts {#counts}
+
+The `Counts` message represents a collection of count with pagination support for handling large result sets.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| Counts | `Count` | Optional | Counts field |
+
+**Use Cases:**
+- Returning paginated lists of count from queries or searches
+- Implementing pagination in count listing APIs
+- Handling large counts efficiently
+
+**Important Notes:**
+- This message provides the counts representation
+
+#### BaseRequest {#baserequest}
+
+The `BaseRequest` message provides baserequest data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| Network | `metadata.Network` | Optional | Metadata information including network and version details |
+| SourceType | `SourceType` | Optional | Type classification for this item (see related enum) |
+| Source | `string` | Optional | Source value |
+| AccountID | `string` | Optional | Unique identifier for the account |
+| CommentID | `string` | Optional | Unique identifier for the comment |
+| OrganizationID | `string` | Optional | UUID of the organization this item belongs to |
+| SensitiveSourceTypes | `SourceType` | Optional | Source types to be excluded from query results due to user permission restrictions |
+
+**Use Cases:**
+- Creating new baserequest records
+- Retrieving baserequest information
+- Updating baserequest data
+- Associating items with specific organizations
+
+**Important Notes:**
+- The `AccountID` field must match a valid identifier format
+- The `CommentID` field must match a valid identifier format
+- The `OrganizationID` must be a valid UUID format
+
+#### CommentRequest {#commentrequest}
+
+The `CommentRequest` message provides commentrequest data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| BaseRequest | `BaseRequest` | Required | BaseRequest field |
+| AdminRequest | `AdminRequest` | Optional | AdminRequest field |
+| Offset | `int32` | Optional | Pagination ID of the next comment as returned in the previous request |
+| Order | `Order` | Optional | The orderby instruction |
+
+**Use Cases:**
+- Creating new commentrequest records
+- Retrieving commentrequest information
+- Updating commentrequest data
+- Providing continuation tokens for subsequent page requests
+
+**Important Notes:**
+- If `Offset` is not set (or is 0), it indicates that all available items have been returned
+- Clients should use the `Offset` value in subsequent requests to retrieve the next page of results
+
+#### AdminRequest {#adminrequest}
+
+The `AdminRequest` message provides adminrequest data and operations.
+
+**Field Table:**
+
+| Field Name | Type | Required/Optional | Description |
+|------------|------|-------------------|-------------|
+| Status | `Status` | Optional | The status filter |
+| Reporter | `string` | Optional | Reporter value |
+
+**Use Cases:**
+- Creating new adminrequest records
+- Retrieving adminrequest information
+- Updating adminrequest data
+- Tracking status for administrative purposes
+
+**Important Notes:**
+- The `Status` field determines the current state of this item
 
 ## Version Information
 
