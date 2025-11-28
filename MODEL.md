@@ -22,7 +22,7 @@
 
 The Comment provides a comprehensive data structure for managing comment within the system. This model supports identification: provides unique identifiers for comment, metadata and audit: includes metadata and audit trails for tracking changes, organizational context: links items to organizations via organizationid, and more. 
 
-Key features of the {model_name.lower()} model include:
+Key features of the comment model include:
 - **Identification**: Provides unique identifiers for comment
 - **Metadata and Audit**: Includes metadata and audit trails for tracking changes
 - **Organizational Context**: Links items to organizations via OrganizationID
