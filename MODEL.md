@@ -15,6 +15,11 @@
     - [BaseRequest](#baserequest)
     - [CommentRequest](#commentrequest)
     - [AdminRequest](#adminrequest)
+  - [Enums](#enums)
+    - [Order](#order)
+    - [Status](#status)
+    - [Reason](#reason)
+    - [SourceType](#sourcetype)
 - [Version Information](#version-information)
 - [Support](#support)
 
@@ -269,6 +274,111 @@ The `AdminRequest` message provides adminrequest data and operations.
 
 **Important Notes:**
 - The `Status` field determines the current state of this item
+
+### Enums
+
+#### Order {#order}
+
+The `Order` enum defines the possible states or types for comment, allowing for classification and state management.
+
+**Value Table:**
+
+| Value Name | Number | Description |
+|------------|--------|-------------|
+| NOT_USED | 0 | Default/unused value (protobuf convention) |
+| DATE_DESC | 1 | Date Desc state or type |
+| POPULARITY_DESC | 2 | Popularity Desc state or type |
+
+**Use Cases:**
+- Setting order for items
+- Filtering items by order in queries
+- Enforcing business logic based on order
+
+**Important Notes:**
+- Values with `NOT_USED` prefix or number 0 follow protobuf conventions for default enum values and should not be actively used
+- Only valid order values should be used in production code
+- Order changes should be tracked in audit trails for compliance purposes
+
+#### Status {#status}
+
+The `Status` enum defines the possible states or types for comment, allowing for classification and state management.
+
+**Value Table:**
+
+| Value Name | Number | Description |
+|------------|--------|-------------|
+| NOT_USED_STATUS | 0 | Default/unused value (protobuf convention) |
+| NORMAL | 1 | Normal state or type |
+| REVIEWED | 2 | Reviewed state or type |
+| REVIEW_REQUESTED | 3 | Review Requested state or type |
+| ADMIN_DELETED | 4 | Admin Deleted state or type |
+| ADMIN_DELETED_CASCADE | 5 | Admin Deleted Cascade state or type |
+| DELETED | 6 | Deleted state or type |
+| DELETED_CASCADE | 7 | Deleted Cascade state or type |
+| READ | 8 | Read state or type |
+| REPLIED | 9 | Replied state or type |
+| NEW_REPLY | 10 | New Reply state or type |
+
+**Use Cases:**
+- Setting status for items
+- Filtering items by status in queries
+- Enforcing business logic based on status
+
+**Important Notes:**
+- Values with `NOT_USED` prefix or number 0 follow protobuf conventions for default enum values and should not be actively used
+- Only valid status values should be used in production code
+- Status changes should be tracked in audit trails for compliance purposes
+
+#### Reason {#reason}
+
+The `Reason` enum defines the possible states or types for comment, allowing for classification and state management.
+
+**Value Table:**
+
+| Value Name | Number | Description |
+|------------|--------|-------------|
+| NONE | 0 | Default/unused value (protobuf convention) |
+| SPAM | 1 | Spam state or type |
+| ABUSIVE | 2 | Abusive state or type |
+| INAPPROPRIATE | 3 | Inappropriate state or type |
+| ILLEGAL | 4 | Illegal state or type |
+| RESOLVED | 5 | Resolved state or type |
+
+**Use Cases:**
+- Setting reason for items
+- Filtering items by reason in queries
+- Enforcing business logic based on reason
+
+**Important Notes:**
+- Values with `NOT_USED` prefix or number 0 follow protobuf conventions for default enum values and should not be actively used
+- Only valid reason values should be used in production code
+- Reason changes should be tracked in audit trails for compliance purposes
+
+#### SourceType {#sourcetype}
+
+The `SourceType` enum defines the possible states or types for comment, allowing for classification and state management.
+
+**Value Table:**
+
+| Value Name | Number | Description |
+|------------|--------|-------------|
+| NOT_USED7 | 0 | Default/unused value (protobuf convention) |
+| COMMENT_ID | 1 | Comment Id state or type |
+| PROPOSAL_ID | 2 | Proposal Id state or type |
+| DENOM_ID | 3 | Denom Id state or type |
+| SUPPORT_TICKET_ID | 4 | Support Ticket Id state or type |
+| COMMUNITY_POST_ID | 5 | Community Post Id state or type |
+| FAQ_ID | 6 | Faq Id state or type |
+
+**Use Cases:**
+- Setting sourcetype for items
+- Filtering items by sourcetype in queries
+- Enforcing business logic based on sourcetype
+
+**Important Notes:**
+- Values with `NOT_USED` prefix or number 0 follow protobuf conventions for default enum values and should not be actively used
+- Only valid sourcetype values should be used in production code
+- SourceType changes should be tracked in audit trails for compliance purposes
 
 ## Version Information
 
