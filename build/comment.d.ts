@@ -62,7 +62,7 @@ export interface Comment {
     Source: string;
     /** The item where the reply is on. Can be an NFT, etc, but can also be a comment */
     SourceType: SourceType;
-    /** Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object */
+    /** @inject_tags: datastore:",noindex" */
     Content: string;
     /** The root object ID (first non comment ID in the thread) */
     Root: string;
@@ -74,10 +74,12 @@ export interface Comment {
     Tags: string[];
     /** Files attached to the comment */
     Files: File[];
+    /** @inject_tags: datastore:",noindex" */
     EnglishTranslation?: string | undefined;
     /**
      * This comment is for the field above (EnglishTranslation). Any translation to english will be stored here, for easy access.
      * If not present, is probably that the content is already in English
+     * @inject_tags: datastore:",noindex"
      */
     UserTranslation?: string | undefined;
     Status: Status;

@@ -12,16 +12,19 @@ message Comment {
     optional metadata.MetaData MetaData = 3;
     string Source = 4; // The ID where the reply is on. Can be an NFT, etc, but can also be a comment thus making a tree of comments possible
     SourceType SourceType = 5; // The item where the reply is on. Can be an NFT, etc, but can also be a comment
+    // @inject_tags: datastore:",noindex"
     string Content = 6; // Open content format: Content is fully managed by the FE implementation and can be a rich text/html style object
     string Root = 7; // The root object ID (first non comment ID in the thread)
     SourceType RootType = 8; // The root comment type (first non comment type in the thread)
     string OrganizationID = 9; // The organization ID of the comment
     repeated string Tags = 10; // Open list of tags (e.g., support ticket categories, etc.)
     repeated File Files = 11; // Files attached to the comment
-    optional string EnglishTranslation = 12; 
+    // @inject_tags: datastore:",noindex"
+    optional string EnglishTranslation = 12;
     // This comment is for the field above (EnglishTranslation). Any translation to english will be stored here, for easy access. 
     // If not present, is probably that the content is already in English
-    optional string UserTranslation = 13; 
+    // @inject_tags: datastore:",noindex"
+    optional string UserTranslation = 13;
     // This comment is for the field above (UserTranslation). The comment directed to the user will be translated an stored in this field. 
     // If not present, means that the content is in English and the default language of the user is English
 
